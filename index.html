@@ -1,0 +1,1778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Xì Dách Online Secure</title>
+<style>
+:root{--bg:#05070b;--bg-soft:#0b1016;--panel:#10161d;--panel-2:#161f27;--panel-3:#1c2730;--line:rgba(255,255,255,.10);--line-2:rgba(255,255,255,.16);--text:#f5faf8;--muted:#94a9a2;--gold:#f4c86c;--gold-2:#ffe6a7;--green:#33d98a;--green-2:#199b60;--red:#e35c5c;--felt-a:#189860;--felt-b:#116f49;--felt-c:#0a422c;--shadow:0 24px 70px rgba(0,0,0,.38)}
+*{box-sizing:border-box} html,body{margin:0;padding:0}
+body{min-height:100vh;color:var(--text);overflow-x:hidden;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(circle at 50% -10%, rgba(51,217,138,.12), transparent 28%),radial-gradient(circle at 15% 10%, rgba(244,200,108,.07), transparent 22%),radial-gradient(circle at 85% 8%, rgba(54,116,255,.06), transparent 18%),linear-gradient(180deg,#0b1016 0%,#06090d 55%,#040608 100%)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(255,255,255,.015), transparent 24%, transparent 76%, rgba(255,255,255,.02))}
+.wrap{max-width:1480px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;margin-bottom:18px;border-radius:28px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),linear-gradient(90deg, rgba(23,29,36,.98), rgba(12,17,22,.96));box-shadow:0 18px 46px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(12px)}
+.logo{font-size:clamp(32px,3.8vw,54px);font-weight:1000;line-height:1;letter-spacing:-1.8px;color:#fff;text-shadow:0 4px 18px rgba(0,0,0,.22)}
+.logo:after{content:" CASINO";color:var(--gold);margin-left:10px;text-shadow:0 0 18px rgba(244,200,108,.24)}
+.tag{display:inline-flex;align-items:center;gap:8px;padding:10px 13px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e7f0ec;font-weight:900;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.panel{background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),linear-gradient(180deg,#131a21 0%,#0c1218 100%);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.03)}
+h2,h3{margin:0 0 12px;color:#fff;letter-spacing:-.35px}
+input{width:100%;padding:14px 16px;margin:8px 0;border-radius:16px;border:1px solid var(--line-2);background:linear-gradient(180deg,#0d1318,#0a0f14);color:#fff;font-size:16px;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+input:focus{border-color:rgba(51,217,138,.55);box-shadow:0 0 0 4px rgba(51,217,138,.10), inset 0 1px 0 rgba(255,255,255,.04)}
+button{border:0;border-radius:999px;padding:12px 17px;margin:4px;font-size:14px;font-weight:1000;cursor:pointer;color:#171105;background:linear-gradient(180deg,#ffe7a4,#dfb34a);box-shadow:0 10px 24px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.25);transition:transform .12s ease,filter .12s ease,opacity .12s ease}
+button:hover{transform:translateY(-1px);filter:brightness(1.05)} button:active{transform:translateY(0)}
+button.secondary{background:linear-gradient(180deg,#1a242e,#121a22);border:1px solid var(--line-2);color:#eff7f4;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+button.good{background:linear-gradient(180deg,#4ef0a2,#1aaa69);color:#04140b} button.danger{background:linear-gradient(180deg,#ff8080,#cf3f3f);color:#fff} button:disabled{opacity:.42;cursor:not-allowed;transform:none;filter:none}
+.smallBtn{padding:8px 12px;font-size:12px}.hidden{display:none!important}
+.note,.err,.ok{padding:13px 14px;border-radius:16px;margin:8px 0;line-height:1.5;font-size:14px}.note{background:rgba(244,200,108,.09);border:1px solid rgba(244,200,108,.18);color:#ffe7a8}.err{background:rgba(227,92,92,.11);border:1px solid rgba(227,92,92,.26);color:#ffd6d6}.ok{background:rgba(51,217,138,.10);border:1px solid rgba(51,217,138,.22);color:#dcffed}
+.small{font-size:13px;color:var(--muted);line-height:1.45}.copy{user-select:all;color:#8ff0c1;font-weight:1000}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;align-items:start}.sidebar{max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:#24323a;border-radius:999px}
+.playerCard{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;margin-bottom:10px;border-radius:20px;border:1px solid rgba(255,255,255,.09);background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015)),linear-gradient(180deg,#111820,#0d131a);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.playerMain{display:flex;align-items:center;gap:12px;min-width:0}.avatarChip{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:1000;color:#fff;background:radial-gradient(circle at 30% 30%, #304050, #15202a 70%);border:1px solid rgba(255,255,255,.12);box-shadow:0 8px 16px rgba(0,0,0,.18)}
+.playerInfo{min-width:0}.playerTopLine{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.name{font-weight:1000;color:#fff}.roleWrap{display:flex;gap:6px;flex-wrap:wrap}.roleBadge{display:inline-flex;align-items:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:1000;border:1px solid rgba(255,255,255,.08)}
+.roleBadge.host{background:rgba(87,147,255,.12);color:#9bc2ff}.roleBadge.dealer{background:rgba(244,200,108,.12);color:#ffe7a8}.roleBadge.me{background:rgba(51,217,138,.12);color:#a2f2c8}.playerRight{display:flex;flex-direction:column;align-items:flex-end;gap:8px}.goldPill{padding:6px 10px;border-radius:999px;background:rgba(244,200,108,.10);border:1px solid rgba(244,200,108,.18);font-size:12px;font-weight:1000;color:var(--gold)}
+.log{max-height:200px;overflow:auto;border-radius:16px;padding:12px;background:linear-gradient(180deg,#0c1116,#090d11);border:1px solid var(--line);font-size:12px;line-height:1.55}.log>div{padding:8px 10px;margin-bottom:6px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.04)}
+.gameArea{min-height:940px;position:relative;border-radius:36px;padding:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);background:radial-gradient(circle at 50% 3%, rgba(244,200,108,.14), transparent 17%),linear-gradient(180deg,#10161d 0%,#0a0f14 100%);box-shadow:var(--shadow), inset 0 1px 0 rgba(255,255,255,.03)}
+.gameArea:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 0%, rgba(255,255,255,.035), transparent 24%)}
+.gameHud{position:absolute;left:18px;right:18px;top:16px;z-index:11;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.hudItem{padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.08);background:rgba(12,18,24,.76);backdrop-filter:blur(10px);box-shadow:0 10px 20px rgba(0,0,0,.18)}.hudLabel{display:block;font-size:11px;font-weight:1000;letter-spacing:.8px;text-transform:uppercase;color:#91f2c4;margin-bottom:5px}.hudValue{display:block;font-size:15px;font-weight:1000;color:#fff}
+.roundTable{position:absolute;left:50%;bottom:102px;transform:translateX(-50%);width:min(1180px,98%);height:620px;z-index:1;clip-path:polygon(12% 0%,88% 0%,100% 100%,0% 100%);background:radial-gradient(ellipse at 50% 40%, rgba(34,190,115,.95) 0%, var(--felt-a) 18%, var(--felt-b) 58%, var(--felt-c) 100%),repeating-linear-gradient(135deg, rgba(255,255,255,.015) 0 10px, rgba(255,255,255,0) 10px 20px);border:12px solid rgba(104,58,28,.98);box-shadow:inset 0 0 0 2px rgba(255,255,255,.06), inset 0 16px 26px rgba(255,255,255,.04), inset 0 -70px 90px rgba(0,0,0,.24), inset 0 0 110px rgba(0,0,0,.20), 0 34px 70px rgba(0,0,0,.40)}
+.roundTable:before{content:"";position:absolute;inset:18px 26px 32px;clip-path:polygon(14% 0%,86% 0%,98% 100%,2% 100%);border:2px solid rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(244,200,108,.11)}
+.roundTable:after{content:"XÌ DÁCH 21";position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);font-size:46px;font-weight:1000;letter-spacing:-1.2px;color:rgba(255,255,255,.10);text-shadow:0 0 26px rgba(255,255,255,.04)}
+.playerEdge{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:min(1220px,104%);height:245px;z-index:3;border-radius:50% 50% 0 0 / 100% 100% 0 0;background:linear-gradient(180deg, rgba(157,99,54,.18), rgba(91,47,22,.98) 50%, rgba(44,22,10,1) 100%);box-shadow:0 -12px 42px rgba(0,0,0,.44), inset 0 2px 0 rgba(255,255,255,.06)}
+.playerShadow{position:absolute;left:50%;bottom:166px;transform:translateX(-50%);width:min(920px,88%);height:56px;z-index:4;background:radial-gradient(ellipse at center, rgba(0,0,0,.42), transparent 70%)}
+.seat{position:absolute;width:206px;min-height:142px;padding:12px;z-index:5;border-radius:24px;border:1px solid rgba(255,255,255,.13);background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02)),linear-gradient(180deg,#18222b,#10171e);box-shadow:0 18px 28px rgba(0,0,0,.26), inset 0 1px 0 rgba(255,255,255,.05)}
+.seat.dealer{left:50%;top:112px;transform:translateX(-50%) scale(.92);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)),linear-gradient(180deg,#2b1f15,#19120d);border-color:rgba(244,200,108,.28);z-index:7}.seat.dealer:before{content:"👤";position:absolute;left:50%;top:-56px;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;background:radial-gradient(circle at 30% 30%, #27323c, #10161b 70%);border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 18px rgba(0,0,0,.24)}
+.seat.s1{left:3%;top:252px;transform:scale(.92)} .seat.s2{right:3%;top:252px;transform:scale(.92)} .seat.s3{left:12%;top:152px;transform:scale(.80)} .seat.s4{right:12%;top:152px;transform:scale(.80)} .seat.s5{left:50%;top:260px;transform:translateX(-50%) scale(.84)} .seat.s6{left:50%;top:162px;transform:translateX(-50%) scale(.72)}
+.myHandTray{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:min(1000px,99%);min-height:214px;padding:20px 26px 24px;z-index:8;border-radius:36px 36px 20px 20px;border:1px solid rgba(51,217,138,.24);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)),linear-gradient(180deg,#172129,#0d1318);box-shadow:0 -12px 30px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.04)}
+.myHandTray:before{content:"BÀI CỦA BẠN • CHỈ BẠN NHÌN THẤY";position:absolute;left:50%;top:-16px;transform:translateX(-50%);padding:7px 16px;border-radius:999px;border:1px solid rgba(51,217,138,.28);background:#0f171d;color:#90f0c1;font-size:12px;font-weight:1000;letter-spacing:.2px;box-shadow:0 10px 18px rgba(0,0,0,.18)}
+.myHead,.seatHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}.myHead{margin-bottom:14px}
+.cards{display:flex;gap:8px;flex-wrap:wrap;min-height:72px}.myHandTray .cards{min-height:118px;justify-content:center;gap:11px}
+.card{width:48px;height:69px;padding:5px;display:flex;flex-direction:column;justify-content:space-between;border-radius:12px;border:1px solid rgba(0,0,0,.10);background:linear-gradient(180deg,#ffffff,#f1f4f5);color:#111;font-weight:1000;box-shadow:0 8px 14px rgba(0,0,0,.18)}
+.myHandTray .card{width:78px;height:110px;border-radius:14px;box-shadow:0 12px 24px rgba(0,0,0,.20)} .myHandTray .card:nth-child(1){transform:translateY(4px) rotate(-5deg)} .myHandTray .card:nth-child(2){transform:translateY(-1px) rotate(-3deg)} .myHandTray .card:nth-child(3){transform:translateY(-6px) rotate(-1deg)} .myHandTray .card:nth-child(4){transform:translateY(-6px) rotate(1deg)} .myHandTray .card:nth-child(5){transform:translateY(-1px) rotate(3deg)} .myHandTray .card:nth-child(6){transform:translateY(4px) rotate(5deg)}
+.card.red{color:#c91f32}.rank{font-size:15px}.suit{font-size:20px;text-align:center}.card.back{background:linear-gradient(135deg,#204fe6,#10296e), repeating-linear-gradient(45deg, rgba(255,255,255,.08) 0 6px, rgba(255,255,255,0) 6px 12px);color:#fff;align-items:center;justify-content:center;border-color:rgba(255,255,255,.12)}.card.back:before{content:"✦";font-size:22px;color:var(--gold);text-shadow:0 0 16px rgba(244,200,108,.38)}
+.controls{position:absolute;left:50%;bottom:248px;transform:translateX(-50%);z-index:9;min-width:min(740px,94%);padding:14px 16px;text-align:center;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)),linear-gradient(180deg,#141d24,#0d1318);box-shadow:0 12px 26px rgba(0,0,0,.24)}
+.resultBox{position:absolute;left:50%;top:88px;transform:translateX(-50%);z-index:10;width:min(820px,92%);max-height:188px;overflow:auto;padding:12px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)),linear-gradient(180deg,#151d24,#0d1318);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.result{padding:10px 12px;margin:7px 0;border-radius:14px;background:#0c1318;border:1px solid rgba(255,255,255,.06)}.volume{width:105px!important;margin:0!important;padding:0!important}
+.liveChatFeed{position:absolute;left:18px;bottom:18px;z-index:29;width:min(320px,36%);max-height:170px;overflow:hidden;padding:12px;border-radius:20px;border:1px solid rgba(255,255,255,.08);background:rgba(12,18,24,.90);backdrop-filter:blur(10px);box-shadow:0 16px 34px rgba(0,0,0,.25);pointer-events:none}.liveChatFeed:before{content:"CHAT PHÒNG";display:block;margin-bottom:7px;color:#91f2c4;font-size:11px;font-weight:1000;letter-spacing:.8px}.liveChatLine{font-size:12px;line-height:1.38;color:#eef8f4;margin:4px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.liveChatLine b{color:var(--gold)}
+.tableChatDock{position:absolute;right:18px;bottom:18px;z-index:30;display:flex;align-items:center;gap:8px}.chatToggleBtn{width:50px;height:50px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#4ef0a2,#1aaa69);color:#03140b;font-size:18px;box-shadow:0 12px 24px rgba(0,0,0,.26)}
+.tableChatPanel{display:flex;align-items:center;gap:7px;width:min(320px,72vw);padding:7px;border-radius:999px;border:1px solid rgba(255,255,255,.08);background:rgba(12,18,24,.96);backdrop-filter:blur(10px);box-shadow:0 12px 26px rgba(0,0,0,.26)}.tableChatPanel input{margin:0;padding:10px 13px;font-size:13px;border-radius:999px;min-width:0}.tableChatPanel button{margin:0;padding:10px 13px;white-space:nowrap}
+.chatBubble{max-width:166px;margin:7px 0 3px;padding:8px 10px;border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.95);color:#111;font-size:12px;font-weight:800;line-height:1.26;box-shadow:0 10px 18px rgba(0,0,0,.24);animation:chatPop .18s ease-out}.chatBubble.me{background:#d9ffe9;border-radius:14px 14px 4px 14px}.chatBubble .chatMiniName{color:#0d8b55;font-size:10px;font-weight:1000;margin-bottom:2px}
+@keyframes chatPop{from{transform:translateY(5px);opacity:.2}to{transform:translateY(0);opacity:1}}
+@media(max-width:1180px){.grid{grid-template-columns:320px minmax(0,1fr)}.controls{min-width:min(650px,94%)}.gameHud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:940px){.wrap{padding:12px}.top{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr}.sidebar{max-height:none}.gameArea{min-height:auto}.gameHud{position:relative;left:auto;right:auto;top:auto;margin-bottom:10px}.roundTable{position:relative;left:auto;bottom:auto;transform:none;width:100%;height:330px;margin:8px auto;clip-path:none;border-radius:28px}.roundTable:before{clip-path:none;border-radius:22px}.playerEdge,.playerShadow{display:none}.seat,.myHandTray{position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;width:100%!important;margin:10px 0}.controls,.resultBox,.liveChatFeed{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:100%;margin:10px 0;pointer-events:auto}.tableChatDock{position:fixed;right:12px;bottom:12px}.tableChatPanel{width:min(300px,78vw)}.myHandTray .cards{justify-content:flex-start}}
+
+/* ===== Level 2 Commercial Upgrade ===== */
+.phaseBanner{position:absolute;left:50%;top:86px;transform:translateX(-50%);z-index:14;padding:11px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.10);background:rgba(7,12,16,.82);backdrop-filter:blur(12px);font-size:13px;font-weight:1000;letter-spacing:.3px;color:#fff;box-shadow:0 16px 36px rgba(0,0,0,.30)}
+.phaseBanner .phaseDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(51,217,138,.7);margin-right:10px}\.phaseBanner.announce{animation:bannerPulse .35s ease} @keyframes bannerPulse{0%{transform:translateX(-50%) scale(.96);opacity:.5}100%{transform:translateX(-50%) scale(1);opacity:1}}
+.roundTable{overflow:hidden} .tableBrand{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);font-size:34px;font-weight:1000;letter-spacing:2px;color:rgba(255,255,255,.10);text-shadow:0 0 18px rgba(255,255,255,.05)} .tableSubBrand{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);font-size:12px;font-weight:900;letter-spacing:2px;color:rgba(255,255,255,.12)} .tableChip{position:absolute;width:52px;height:52px;border-radius:50%;border:5px dashed rgba(255,255,255,.75);box-shadow:0 14px 26px rgba(0,0,0,.25), inset 0 0 0 5px rgba(255,255,255,.10)} .chipA{left:18%;top:18%;background:radial-gradient(circle at 30% 30%, #f04f4f, #8f1818)} .chipB{right:20%;top:22%;background:radial-gradient(circle at 30% 30%, #4e79ff, #17338b)} .chipC{left:48%;bottom:18%;background:radial-gradient(circle at 30% 30%, #f0be4f, #8f6718)} .tableGlow{position:absolute;border-radius:50%;filter:blur(28px);opacity:.18} .glowA{left:10%;top:14%;width:120px;height:120px;background:#f3c767} .glowB{right:12%;top:18%;width:110px;height:110px;background:#40e198}
+.seat,.myHandTray,.controls,.resultBox,.gameHud .hudItem,.playerCard{backdrop-filter:blur(10px)}
+.seat{transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease} .seat:hover{transform:translateY(-2px) scale(1.01)!important;box-shadow:0 22px 34px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.05)} .seat.activeTurn,.myHandTray.activeTurn{border-color:rgba(244,200,108,.44)!important;box-shadow:0 0 0 2px rgba(244,200,108,.12),0 24px 36px rgba(0,0,0,.32),0 0 26px rgba(244,200,108,.18)!important} .seat.activeTurn:before{content:"LƯỢT";position:absolute;right:10px;top:-11px;padding:4px 8px;border-radius:999px;background:linear-gradient(180deg,#ffe7a4,#dfb34a);color:#1d1406;font-size:10px;font-weight:1000;box-shadow:0 8px 18px rgba(0,0,0,.20)}
+.seatProfile{display:flex;align-items:center;gap:10px;margin-bottom:8px} .seatAvatar,.myAvatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:1000;color:#fff;background:radial-gradient(circle at 30% 30%, #314353, #15202a 70%);border:1px solid rgba(255,255,255,.15);box-shadow:0 8px 16px rgba(0,0,0,.18)} .dealerAvatar{background:radial-gradient(circle at 30% 30%, #6c5337, #2a1d13 70%)} .seatMeta{min-width:0;flex:1}.seatTitleRow,.seatSubRow,.seatInfoRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.seatName,.myTitle{font-weight:1000;color:#fff;line-height:1.1} .seatRole,.statusBadge,.pointBadge,.goldMini,.specialBadge{display:inline-flex;align-items:center;justify-content:center;padding:4px 8px;border-radius:999px;font-size:11px;font-weight:1000;border:1px solid rgba(255,255,255,.08)} .seatRole.dealer{background:rgba(244,200,108,.14);color:#ffe7a8} .seatRole.player{background:rgba(255,255,255,.07);color:#dfe6e3} .statusBadge.waiting{background:rgba(255,255,255,.06);color:#d8e0de}.statusBadge.playing{background:rgba(51,217,138,.12);color:#a5f4ce}.statusBadge.stand{background:rgba(95,138,255,.14);color:#bfd2ff}.statusBadge.bust{background:rgba(227,92,92,.16);color:#ffd3d3}.statusBadge.done{background:rgba(244,200,108,.14);color:#ffe7a8}.goldMini{background:rgba(244,200,108,.10);color:var(--gold)} .pointBadge{background:rgba(255,255,255,.06);color:#fff} .pointBadge.big,.goldMini.big{padding:7px 12px;font-size:12px}.specialBadge{background:rgba(51,217,138,.12);color:#b6f8d7}.specialBadge.muted{background:rgba(255,255,255,.06);color:#d7e0dc} .myIdentity{display:flex;align-items:center;gap:12px} .myStats{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.cards.myCards{justify-content:center;align-items:flex-end} .tightCards .card{transform:scale(.94)} .seat .cards{padding-top:2px}
+.card{position:relative;overflow:hidden} .card:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,.25), rgba(255,255,255,0) 40%);pointer-events:none} .card.back:after{background:linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,0) 35%)}
+.actionHeader{font-size:12px;font-weight:1000;letter-spacing:1px;color:#91f2c4;text-transform:uppercase;margin-bottom:8px}.actionBody{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap} .controls .note{margin:0;display:inline-block;min-width:260px}
+.resultBox h3{position:sticky;top:0;padding-bottom:6px;background:linear-gradient(180deg,#151d24 60%,rgba(21,29,36,0));margin-bottom:8px} .result{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.playerCard{transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease} .playerCard:hover{transform:translateY(-1px);border-color:rgba(244,200,108,.22);box-shadow:0 16px 24px rgba(0,0,0,.20)}
+.liveChatFeed,.tableChatPanel{border-color:rgba(255,255,255,.12)} .chatToggleBtn{font-size:20px}
+@media(max-width:940px){.phaseBanner{position:relative;left:auto;top:auto;transform:none;margin:8px 0}.tableBrand,.tableSubBrand,.tableChip,.tableGlow{display:none}.actionBody{justify-content:flex-start}.myStats{justify-content:flex-start}}
+
+
+/* ===== Level 3 Commercial Polish ===== */
+.gameHud{grid-template-columns:repeat(6,minmax(0,1fr))} .hudItem{position:relative;overflow:hidden} .hudItem:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,0) 50%);pointer-events:none} .goldText{color:var(--gold)}
+.toastStack{position:absolute;right:20px;top:132px;z-index:18;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:300px}.toast{opacity:0;transform:translateY(-8px) scale(.98);transition:.28s ease;padding:12px 14px;border-radius:18px;border:1px solid rgba(255,255,255,.10);background:rgba(8,12,17,.88);box-shadow:0 18px 36px rgba(0,0,0,.28);backdrop-filter:blur(12px)}.toast.show{opacity:1;transform:translateY(0) scale(1)}.toast.good{border-color:rgba(51,217,138,.25)}.toast.bad{border-color:rgba(227,92,92,.28)}.toastTitle{font-size:13px;font-weight:1000;color:#fff;margin-bottom:4px}.toastText{font-size:12px;line-height:1.35;color:#d9e5e0}
+.gameArea:after{content:"";position:absolute;left:4%;right:4%;top:0;height:180px;background:radial-gradient(circle at 50% 0%, rgba(244,200,108,.18), transparent 60%);pointer-events:none} .roundTable{box-shadow:inset 0 0 0 2px rgba(255,255,255,.06), inset 0 16px 26px rgba(255,255,255,.04), inset 0 -70px 90px rgba(0,0,0,.24), inset 0 0 110px rgba(0,0,0,.20), 0 34px 70px rgba(0,0,0,.40), 0 0 0 1px rgba(255,255,255,.05)}
+.seat.dealer{box-shadow:0 20px 34px rgba(0,0,0,.34),0 0 28px rgba(244,200,108,.12),inset 0 1px 0 rgba(255,255,255,.05)} .seat.dealer:after{content:"DEALER";position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);padding:4px 10px;border-radius:999px;background:rgba(244,200,108,.12);border:1px solid rgba(244,200,108,.22);color:#ffe7a8;font-size:10px;font-weight:1000;letter-spacing:1px} .seat.revealedSeat{box-shadow:0 18px 28px rgba(0,0,0,.26),0 0 24px rgba(74,191,255,.14),inset 0 1px 0 rgba(255,255,255,.05)}
+.card{animation:cardFloatIn .25s ease both} .cards .card:nth-child(2){animation-delay:.03s}.cards .card:nth-child(3){animation-delay:.06s}.cards .card:nth-child(4){animation-delay:.09s}.cards .card:nth-child(5){animation-delay:.12s}.cards .card:nth-child(6){animation-delay:.15s}@keyframes cardFloatIn{from{opacity:0;transform:translateY(-14px) scale(.92)}to{opacity:1;transform:translateY(0) scale(1)}} .pulseIn{animation:pulseIn .28s ease}@keyframes pulseIn{0%{transform:translateX(-50%) scale(.985)}50%{transform:translateX(-50%) scale(1.01)}100%{transform:translateX(-50%) scale(1)}}
+.myHandTray.pulseIn{animation:trayPulse .28s ease}@keyframes trayPulse{0%{transform:translateX(-50%) scale(.985)}50%{transform:translateX(-50%) scale(1.01)}100%{transform:translateX(-50%) scale(1)}}
+.controls{overflow:hidden}.controls:before{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,0) 40%);pointer-events:none}.actionHeader{font-size:12px;letter-spacing:1.2px}.actionBody button{min-width:130px}
+.result{border:1px solid rgba(255,255,255,.06)} .result.winResult{border-color:rgba(51,217,138,.22);background:linear-gradient(180deg, rgba(51,217,138,.06), rgba(51,217,138,.02))} .result.loseResult{border-color:rgba(227,92,92,.20);background:linear-gradient(180deg, rgba(227,92,92,.05), rgba(227,92,92,.02))} .result.drawResult{border-color:rgba(244,200,108,.16);background:linear-gradient(180deg, rgba(244,200,108,.04), rgba(244,200,108,.02))} .gold.gain{color:#98f5c4}.gold.loss{color:#ffb7b7}.gold.neutral{color:#ffe7a8}
+.playerCard{position:relative;overflow:hidden}.playerCard:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,0) 45%);pointer-events:none} .playerCard:hover .avatarChip{transform:scale(1.04)} .avatarChip{transition:transform .16s ease}
+.liveChatFeed{max-height:188px}.chatBubble{border:1px solid rgba(0,0,0,.04)}
+@media(max-width:1180px){.gameHud{grid-template-columns:repeat(3,minmax(0,1fr))}.toastStack{top:154px}}
+@media(max-width:940px){.toastStack{position:relative;right:auto;top:auto;max-width:none;margin:8px 0}.gameHud{grid-template-columns:repeat(2,minmax(0,1fr))}.actionBody button{min-width:auto}.card{animation:none}.myHandTray.pulseIn,.pulseIn{animation:none}}
+
+
+/* ===================== LV20 ROYALE COMMERCIAL GAME UI ===================== */
+:root{
+  --lv10-bg:#05040a;
+  --lv10-ink:#070b12;
+  --lv10-panel:#111622;
+  --lv10-panel2:#171f2e;
+  --lv10-gold:#ffd36b;
+  --lv10-gold2:#ffefb5;
+  --lv10-green:#35e493;
+  --lv10-cyan:#66d8ff;
+  --lv10-red:#ff6b6b;
+  --lv10-purple:#8e69ff;
+}
+body{
+  background:
+    radial-gradient(circle at 20% 0%, rgba(142,105,255,.16), transparent 28%),
+    radial-gradient(circle at 78% 2%, rgba(255,211,107,.12), transparent 24%),
+    radial-gradient(circle at 50% 100%, rgba(53,228,147,.10), transparent 30%),
+    linear-gradient(180deg,#07060d 0%,#04050a 100%)!important;
+}
+body:after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.22;
+  background-image:
+    linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+  background-size:46px 46px;
+  mask-image:radial-gradient(circle at center, black, transparent 78%);
+}
+.wrap{max-width:1600px!important;padding:18px!important}
+.top{
+  border-radius:30px!important;
+  padding:18px 22px!important;
+  background:
+    linear-gradient(135deg,rgba(255,211,107,.15),rgba(142,105,255,.10) 38%,rgba(53,228,147,.06)),
+    linear-gradient(180deg,rgba(17,23,34,.96),rgba(8,11,18,.96))!important;
+  border:1px solid rgba(255,211,107,.18)!important;
+  box-shadow:0 22px 70px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.logo{
+  font-size:clamp(34px,4vw,58px)!important;
+  color:#fff!important;
+  letter-spacing:-2px!important;
+}
+.logo:before{
+  content:"♛";
+  margin-right:12px;
+  color:var(--lv10-gold);
+  text-shadow:0 0 22px rgba(255,211,107,.45);
+}
+.logo:after{
+  content:" MAX"!important;
+  color:var(--lv10-gold)!important;
+  padding-left:10px;
+  text-shadow:0 0 30px rgba(255,211,107,.42)!important;
+}
+.tag{
+  background:rgba(255,255,255,.055)!important;
+  border-color:rgba(255,211,107,.20)!important;
+  color:#fff!important;
+}
+
+.grid{
+  grid-template-columns:360px minmax(0,1fr)!important;
+  gap:20px!important;
+}
+.sidebar.panel{
+  position:sticky;
+  top:16px;
+  border-radius:32px!important;
+  padding:18px!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018)),
+    linear-gradient(180deg,#111827,#080d16)!important;
+  border:1px solid rgba(255,211,107,.16)!important;
+  box-shadow:0 26px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.sideHero{
+  border-radius:26px;
+  padding:18px;
+  margin-bottom:14px;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,211,107,.18),transparent 40%),
+    radial-gradient(circle at 0% 100%,rgba(102,216,255,.12),transparent 42%),
+    linear-gradient(135deg,#1a2231,#0b1019);
+  border:1px solid rgba(255,211,107,.18);
+  box-shadow:0 16px 34px rgba(0,0,0,.28);
+}
+.sideHeroTitle{
+  font-size:12px;
+  font-weight:1000;
+  letter-spacing:2.2px;
+  color:var(--lv10-gold);
+  margin-bottom:8px;
+}
+.sideHeroRoom{
+  font-size:24px;
+  font-weight:1000;
+  color:#fff;
+}
+.sidebar .note{
+  background:rgba(255,211,107,.075)!important;
+  border-color:rgba(255,211,107,.18)!important;
+}
+.playerCard{
+  border-radius:24px!important;
+  padding:14px!important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,.018)),
+    linear-gradient(180deg,#151e2c,#0b111b)!important;
+  border:1px solid rgba(255,255,255,.11)!important;
+}
+.avatarChip{
+  width:48px!important;height:48px!important;
+  background:
+    radial-gradient(circle at 28% 25%,#ffffff22,transparent 35%),
+    linear-gradient(135deg,#7558ff,#1b293a 70%)!important;
+  border-color:rgba(255,211,107,.22)!important;
+}
+.goldPill{
+  background:linear-gradient(180deg,rgba(255,211,107,.18),rgba(255,211,107,.06))!important;
+  border-color:rgba(255,211,107,.30)!important;
+}
+
+/* stage */
+.gameArea.lv10Stage{
+  min-height:980px!important;
+  border-radius:40px!important;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255,211,107,.16), transparent 20%),
+    radial-gradient(circle at 15% 24%, rgba(142,105,255,.12), transparent 26%),
+    radial-gradient(circle at 85% 32%, rgba(102,216,255,.10), transparent 26%),
+    linear-gradient(180deg,#121826 0%,#070a11 100%)!important;
+  border:1px solid rgba(255,211,107,.14)!important;
+  box-shadow:0 34px 100px rgba(0,0,0,.52), inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.royaleVignette{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at center, transparent 36%, rgba(0,0,0,.46) 100%);
+}
+.royaleSpotlight{
+  position:absolute;top:-120px;width:360px;height:540px;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse at top, rgba(255,211,107,.18), transparent 68%);
+  filter:blur(8px);
+  animation:spotMove 9s ease-in-out infinite alternate;
+}
+.royaleSpotlight.left{left:8%;transform:rotate(18deg)}
+.royaleSpotlight.right{right:8%;transform:rotate(-18deg);animation-delay:1.8s}
+@keyframes spotMove{from{opacity:.45;transform:translateY(0) rotate(12deg)}to{opacity:.85;transform:translateY(26px) rotate(20deg)}}
+.royaleParticles{
+  position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+}
+.royaleParticles i{
+  position:absolute;width:6px;height:6px;border-radius:50%;
+  background:rgba(255,211,107,.8);
+  box-shadow:0 0 16px rgba(255,211,107,.8);
+  animation:floatChip 8s linear infinite;
+}
+.royaleParticles i:nth-child(1){left:10%;top:78%;animation-delay:0s}
+.royaleParticles i:nth-child(2){left:24%;top:90%;animation-delay:1.7s}
+.royaleParticles i:nth-child(3){left:70%;top:84%;animation-delay:3s}
+.royaleParticles i:nth-child(4){left:82%;top:76%;animation-delay:4.5s}
+.royaleParticles i:nth-child(5){left:52%;top:92%;animation-delay:2.4s}
+@keyframes floatChip{0%{transform:translateY(0) scale(.7);opacity:0}12%{opacity:.75}100%{transform:translateY(-560px) scale(1.08);opacity:0}}
+
+.gameHud{
+  top:18px!important;
+  grid-template-columns:repeat(6,minmax(0,1fr))!important;
+  z-index:18!important;
+}
+.hudItem{
+  border-radius:22px!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),
+    rgba(8,12,18,.78)!important;
+  border:1px solid rgba(255,211,107,.12)!important;
+}
+.hudLabel{color:var(--lv10-gold)!important}
+.phaseBanner{
+  top:108px!important;
+  border-color:rgba(255,211,107,.24)!important;
+  background:linear-gradient(180deg,rgba(20,25,34,.92),rgba(8,12,18,.90))!important;
+}
+
+/* table as commercial game board */
+.roundTable{
+  bottom:116px!important;
+  height:650px!important;
+  width:min(1220px,99%)!important;
+  clip-path:polygon(10% 0%,90% 0%,100% 100%,0% 100%)!important;
+  border:16px solid rgba(105,61,30,.98)!important;
+  border-radius:34px!important;
+  background:
+    radial-gradient(ellipse at 50% 36%, rgba(61,238,144,.28), transparent 30%),
+    radial-gradient(ellipse at 50% 50%, #23a86a 0%, #12724b 48%, #083b2a 100%)!important;
+  box-shadow:
+    inset 0 0 0 3px rgba(255,255,255,.055),
+    inset 0 0 70px rgba(255,255,255,.035),
+    inset 0 -90px 100px rgba(0,0,0,.25),
+    0 42px 90px rgba(0,0,0,.50),
+    0 0 0 1px rgba(255,211,107,.10)!important;
+}
+.roundTable:before{
+  border-color:rgba(255,211,107,.20)!important;
+}
+.roundTable:after{display:none!important}
+.tableBrand{
+  top:38%!important;
+  font-size:46px!important;
+  color:rgba(255,255,255,.12)!important;
+}
+.tableSubBrand{
+  top:48%!important;
+  color:rgba(255,211,107,.20)!important;
+}
+.deckShoe{
+  position:absolute;
+  right:18%;
+  top:42%;
+  width:120px;
+  height:78px;
+  transform:rotate(-8deg);
+  border-radius:14px;
+  background:linear-gradient(135deg,#111826,#060a10);
+  border:1px solid rgba(255,255,255,.18);
+  box-shadow:0 16px 32px rgba(0,0,0,.34);
+}
+.deckShoe span{
+  position:absolute;
+  width:70px;height:48px;border-radius:8px;
+  background:linear-gradient(135deg,#fefefe,#dfe7ea);
+  border:1px solid rgba(0,0,0,.10);
+  left:22px;top:15px;
+  transform:rotate(-8deg);
+}
+.deckShoe span:nth-child(2){left:27px;top:12px;transform:rotate(-3deg)}
+.deckShoe span:nth-child(3){left:32px;top:10px;transform:rotate(4deg)}
+.potTower{
+  position:absolute;
+  left:20%;
+  top:52%;
+  width:120px;
+  height:78px;
+}
+.potTower em{
+  position:absolute;
+  width:56px;height:18px;border-radius:50%;
+  background:linear-gradient(180deg,#ffe29b,#c8912d);
+  border:2px dashed rgba(255,255,255,.65);
+  box-shadow:0 12px 20px rgba(0,0,0,.25);
+}
+.potTower em:nth-child(1){left:0;top:34px}
+.potTower em:nth-child(2){left:18px;top:18px;background:linear-gradient(180deg,#7a9cff,#2548bd)}
+.potTower em:nth-child(3){left:40px;top:38px;background:linear-gradient(180deg,#ff7a7a,#b62c2c)}
+
+.playerEdge{
+  height:270px!important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,211,107,.13), transparent 60%),
+    linear-gradient(180deg,rgba(151,94,48,.24),rgba(70,34,14,.98) 54%,rgba(27,12,5,1))!important;
+}
+.royaleWatermark{
+  position:absolute;
+  left:50%;
+  bottom:330px;
+  transform:translateX(-50%);
+  z-index:2;
+  font-size:11px;
+  font-weight:1000;
+  letter-spacing:4px;
+  color:rgba(255,255,255,.12);
+}
+
+/* seats now look like actual commercial game pods */
+.seat{
+  width:224px!important;
+  min-height:154px!important;
+  border-radius:28px!important;
+  padding:14px!important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,211,107,.09),transparent 40%),
+    linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02)),
+    linear-gradient(180deg,#172233,#0b111b)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  box-shadow:0 24px 42px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+.seat.dealer{
+  top:136px!important;
+  width:240px!important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,211,107,.16),transparent 42%),
+    linear-gradient(180deg,#2b2118,#14100c)!important;
+  border-color:rgba(255,211,107,.32)!important;
+}
+.seat.s1{left:2.5%!important;top:312px!important;transform:scale(.96)!important}
+.seat.s2{right:2.5%!important;top:312px!important;transform:scale(.96)!important}
+.seat.s3{left:12%!important;top:190px!important;transform:scale(.82)!important}
+.seat.s4{right:12%!important;top:190px!important;transform:scale(.82)!important}
+.seat.s5{left:50%!important;top:330px!important;transform:translateX(-50%) scale(.88)!important}
+.seat.s6{left:50%!important;top:205px!important;transform:translateX(-50%) scale(.76)!important}
+.seatAvatar,.myAvatar{
+  width:50px!important;height:50px!important;
+  font-size:15px;
+  background:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.32),transparent 34%),
+    linear-gradient(135deg,#8e69ff,#233448 72%)!important;
+  border-color:rgba(255,211,107,.23)!important;
+}
+.dealerAvatar{
+  background:
+    radial-gradient(circle at 30% 24%,rgba(255,255,255,.32),transparent 34%),
+    linear-gradient(135deg,#ffca68,#47321c 72%)!important;
+}
+.seatName{font-size:14px}
+.seatInfoRow{margin:8px 0}
+.seatRole,.statusBadge,.pointBadge,.goldMini,.specialBadge{
+  border-radius:999px!important;
+  padding:5px 9px!important;
+}
+
+.myHandTray{
+  width:min(1060px,99%)!important;
+  min-height:240px!important;
+  border-radius:40px 40px 24px 24px!important;
+  padding:24px 30px 28px!important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,211,107,.10),transparent 38%),
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),
+    linear-gradient(180deg,#182333,#0b111b)!important;
+  border-color:rgba(255,211,107,.22)!important;
+  box-shadow:0 -20px 54px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.07)!important;
+}
+.myHandTray:before{
+  content:"PLAYER HAND • PRIVATE VIEW"!important;
+  color:var(--lv10-gold)!important;
+  border-color:rgba(255,211,107,.30)!important;
+}
+.myHandTray .card{
+  width:88px!important;height:124px!important;border-radius:16px!important;
+}
+.myCards{gap:14px!important}
+
+.card{
+  border-radius:14px!important;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.92),#f2f5f7)!important;
+}
+.card.back{
+  background:
+    radial-gradient(circle at 30% 20%,rgba(255,255,255,.20),transparent 32%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.11) 0 6px,rgba(255,255,255,0) 6px 12px),
+    linear-gradient(135deg,#264fee,#0c2068)!important;
+}
+
+.controls{
+  bottom:282px!important;
+  border-radius:26px!important;
+  min-width:min(760px,94%)!important;
+  background:
+    radial-gradient(circle at 100% 0%,rgba(255,211,107,.10),transparent 40%),
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),
+    linear-gradient(180deg,#172130,#0b111b)!important;
+  border-color:rgba(255,211,107,.14)!important;
+}
+.controls button{
+  min-height:46px;
+  min-width:142px;
+}
+.actionHeader{
+  color:var(--lv10-gold)!important;
+  letter-spacing:1.4px!important;
+}
+.resultBox{
+  top:118px!important;
+  border-radius:24px!important;
+  border-color:rgba(255,211,107,.16)!important;
+}
+.toastStack{
+  right:24px!important;
+  top:154px!important;
+}
+.toast{
+  border-radius:22px!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),
+    rgba(8,12,18,.92)!important;
+}
+.liveChatFeed{
+  border-radius:24px!important;
+  border-color:rgba(255,211,107,.14)!important;
+}
+.chatToggleBtn{
+  width:54px!important;height:54px!important;
+  background:linear-gradient(180deg,#ffe7a4,#dcae43)!important;
+}
+.tableChatPanel{
+  border-color:rgba(255,211,107,.18)!important;
+}
+
+/* more visible animation */
+.seat.activeTurn{
+  animation:lv10TurnGlow 1.2s ease-in-out infinite alternate;
+}
+.myHandTray.activeTurn{
+  animation:lv10TrayGlow 1.2s ease-in-out infinite alternate;
+}
+@keyframes lv10TurnGlow{
+  from{box-shadow:0 24px 42px rgba(0,0,0,.32),0 0 20px rgba(255,211,107,.14)}
+  to{box-shadow:0 24px 42px rgba(0,0,0,.32),0 0 36px rgba(255,211,107,.34)}
+}
+@keyframes lv10TrayGlow{
+  from{box-shadow:0 -20px 54px rgba(0,0,0,.38),0 0 20px rgba(255,211,107,.12)}
+  to{box-shadow:0 -20px 54px rgba(0,0,0,.38),0 0 40px rgba(255,211,107,.26)}
+}
+.phaseBanner.announce{
+  animation:lv10Banner .42s ease;
+}
+@keyframes lv10Banner{
+  0%{transform:translateX(-50%) scale(.9);opacity:.25}
+  60%{transform:translateX(-50%) scale(1.06);opacity:1}
+  100%{transform:translateX(-50%) scale(1);opacity:1}
+}
+
+@media(max-width:1180px){
+  .gameHud{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:940px){
+  .gameArea.lv10Stage{min-height:auto!important}
+  .royaleParticles,.royaleSpotlight,.royaleVignette,.deckShoe,.potTower,.tableBrand,.tableSubBrand,.tableChip,.tableGlow,.royaleWatermark{display:none!important}
+  .roundTable{height:340px!important;clip-path:none!important}
+  .seat,.myHandTray{width:100%!important}
+  .toastStack{position:relative!important;right:auto!important;top:auto!important}
+}
+
+
+/* ===================== LV20 COMPACT HUD / NON-BLOCKING TABLE ===================== */
+.top{padding:16px 20px!important}
+.grid{grid-template-columns:340px minmax(0,1fr)!important;gap:18px!important}
+.sidebar.panel{padding:16px!important;border-radius:28px!important}
+.sideHero{padding:16px!important;border-radius:22px!important}
+.sideHeroTitle{font-size:11px!important;letter-spacing:2.4px!important}
+.sideHeroRoom{font-size:22px!important}
+
+.gameArea.lv10Stage{
+  min-height:980px!important;
+  padding-top:12px!important;
+}
+
+/* Make HUD a compact floating pill row, not a screen-covering block */
+.gameHud{
+  position:absolute!important;
+  top:10px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  width:min(960px, calc(100% - 300px))!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  gap:6px!important;
+  z-index:18!important;
+}
+.hudItem{
+  flex:1 1 122px!important;
+  min-width:118px!important;
+  max-width:155px!important;
+  padding:7px 9px!important;
+  border-radius:16px!important;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018)),
+    rgba(7,11,17,.74)!important;
+  border:1px solid rgba(255,211,107,.10)!important;
+  box-shadow:0 10px 20px rgba(0,0,0,.18)!important;
+}
+.hudItem:after{opacity:.45!important}
+.hudLabel{
+  font-size:9px!important;
+  letter-spacing:1.1px!important;
+  margin-bottom:3px!important;
+  color:#e9c86d!important;
+}
+.hudValue{
+  font-size:12px!important;
+  line-height:1.15!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+}
+
+/* Small center phase banner */
+.phaseBanner{
+  top:68px!important;
+  padding:8px 14px!important;
+  border-radius:999px!important;
+  font-size:12px!important;
+  max-width:360px!important;
+  text-align:center!important;
+  white-space:nowrap!important;
+  overflow:hidden!important;
+  text-overflow:ellipsis!important;
+  z-index:19!important;
+}
+.phaseBanner .phaseDot{width:7px!important;height:7px!important;margin-right:8px!important}
+
+/* Put toast stack on the far right and make it slimmer */
+.toastStack{
+  right:18px!important;
+  top:118px!important;
+  max-width:250px!important;
+  gap:8px!important;
+  z-index:18!important;
+}
+.toast{
+  padding:10px 12px!important;
+  border-radius:18px!important;
+}
+.toastTitle{font-size:12px!important;margin-bottom:3px!important}
+.toastText{font-size:11px!important;line-height:1.3!important}
+
+/* Move results out of center so they don't cover the betting table */
+.resultBox{
+  left:auto!important;
+  right:18px!important;
+  top:214px!important;
+  transform:none!important;
+  width:min(300px, 28%)!important;
+  max-height:240px!important;
+  padding:10px!important;
+  z-index:16!important;
+}
+.resultBox h3{font-size:15px!important}
+.result{padding:9px 10px!important;border-radius:12px!important}
+
+/* Lower the watermark and reduce clutter */
+.royaleWatermark{
+  bottom:306px!important;
+  font-size:10px!important;
+  letter-spacing:3px!important;
+}
+
+/* Slightly lower table to free the top area */
+.roundTable{
+  bottom:110px!important;
+  height:660px!important;
+}
+.tableBrand{top:39%!important;font-size:40px!important}
+.tableSubBrand{top:48%!important;font-size:11px!important}
+.deckShoe{top:45%!important;right:16%!important;transform:rotate(-6deg) scale(.95)!important}
+.potTower{top:57%!important;left:18%!important;transform:scale(.9)!important}
+
+/* Smaller seats, more refined spacing */
+.seat{
+  width:214px!important;
+  min-height:148px!important;
+  padding:12px!important;
+}
+.seat.dealer{width:232px!important;top:144px!important}
+.seat.s1{left:2.2%!important;top:324px!important;transform:scale(.93)!important}
+.seat.s2{right:2.2%!important;top:324px!important;transform:scale(.93)!important}
+.seat.s3{left:11.5%!important;top:202px!important;transform:scale(.80)!important}
+.seat.s4{right:11.5%!important;top:202px!important;transform:scale(.80)!important}
+.seat.s5{top:342px!important;transform:translateX(-50%) scale(.86)!important}
+.seat.s6{top:214px!important;transform:translateX(-50%) scale(.74)!important}
+.seatAvatar,.myAvatar{width:46px!important;height:46px!important}
+.seatName{font-size:13px!important}
+.seatRole,.statusBadge,.pointBadge,.goldMini,.specialBadge{font-size:10px!important;padding:4px 8px!important}
+
+/* Make action bar a tighter command deck */
+.controls{
+  bottom:278px!important;
+  min-width:min(700px, 88%)!important;
+  padding:12px 14px!important;
+  border-radius:22px!important;
+  z-index:17!important;
+}
+.actionHeader{font-size:11px!important;margin-bottom:6px!important}
+.actionBody{gap:6px!important}
+.controls button{min-width:118px!important;min-height:42px!important;padding:10px 14px!important;font-size:13px!important}
+.controls .note{min-width:0!important;font-size:13px!important;padding:10px 12px!important}
+
+/* Compact personal hand tray */
+.myHandTray{
+  width:min(1020px, 98%)!important;
+  min-height:224px!important;
+  padding:20px 24px 24px!important;
+}
+.myHandTray .card{width:82px!important;height:116px!important}
+.myHead{margin-bottom:12px!important}
+.myTitle{font-size:16px!important}
+.myStats{gap:6px!important}
+
+/* Compact chat panels */
+.liveChatFeed{
+  width:min(270px, 28%)!important;
+  max-height:154px!important;
+  padding:10px!important;
+  border-radius:18px!important;
+}
+.liveChatFeed:before{font-size:10px!important;margin-bottom:6px!important}
+.liveChatLine{font-size:11px!important;margin:3px 0!important}
+.tableChatDock{right:16px!important;bottom:16px!important}
+.chatToggleBtn{width:48px!important;height:48px!important;font-size:18px!important}
+.tableChatPanel{width:min(280px, 68vw)!important;padding:6px!important}
+.tableChatPanel input{font-size:12px!important;padding:9px 12px!important}
+.tableChatPanel button{padding:9px 12px!important;font-size:12px!important}
+.chatBubble{max-width:150px!important;font-size:11px!important;padding:7px 9px!important}
+.chatBubble .chatMiniName{font-size:9px!important}
+
+/* Improve overall commercial feel without blocking table */
+.playerEdge{height:250px!important}
+.playerShadow{bottom:158px!important}
+.logo:after{content:" MAX"!important}
+
+@media (max-width: 1280px){
+  .gameHud{width:min(840px, calc(100% - 270px))!important}
+  .resultBox{width:min(280px, 30%)!important}
+}
+@media (max-width: 1100px){
+  .grid{grid-template-columns:1fr!important}
+  .sidebar.panel{position:relative!important;top:auto!important}
+  .gameHud{
+    width:min(760px, calc(100% - 40px))!important;
+  }
+  .resultBox{right:14px!important;width:260px!important}
+}
+@media (max-width: 940px){
+  .gameHud{
+    position:relative!important;
+    top:auto!important;left:auto!important;transform:none!important;
+    width:100%!important;
+    justify-content:flex-start!important;
+    margin-bottom:8px!important;
+  }
+  .hudItem{max-width:none!important;min-width:calc(50% - 6px)!important}
+  .phaseBanner{position:relative!important;top:auto!important;max-width:none!important;margin:8px auto!important}
+  .toastStack{position:relative!important;top:auto!important;right:auto!important;max-width:none!important;margin:8px 0!important}
+  .resultBox{position:relative!important;top:auto!important;right:auto!important;width:100%!important;max-height:none!important;margin:8px 0!important}
+  .liveChatFeed{width:100%!important;max-height:none!important}
+  .controls{position:relative!important;bottom:auto!important;min-width:100%!important;width:100%!important}
+  .myHandTray{width:100%!important}
+}
+
+
+/* ===================== COMMERCIAL MAX / LIMIT BREAK ===================== */
+:root{--max-gold:#ffd76d;--max-cyan:#73dfff;--max-violet:#8e72ff;--max-green:#2fe391}
+.wrap{max-width:1680px!important;padding:16px!important}
+.top{border-radius:32px!important;padding:16px 20px!important;background:linear-gradient(90deg,rgba(255,215,109,.10),rgba(115,223,255,.06) 24%,rgba(142,114,255,.09) 58%,rgba(255,215,109,.08)),linear-gradient(180deg,rgba(15,22,34,.98),rgba(8,12,18,.98))!important;border:1px solid rgba(255,215,109,.18)!important;box-shadow:0 24px 70px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08)!important}
+.logo{position:relative}.logo:before{content:'♛';display:inline-block;margin-right:12px;color:var(--max-gold);text-shadow:0 0 24px rgba(255,215,109,.45)}.logo:after{content:' MAX'!important;color:var(--max-gold)!important}
+.grid{grid-template-columns:360px minmax(0,1fr)!important;gap:18px!important}
+.sidebar.panel{padding:16px!important;border-radius:30px!important;background:radial-gradient(circle at 100% 0%,rgba(255,215,109,.10),transparent 34%),linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02)),linear-gradient(180deg,#131b2a,#090e17)!important;border:1px solid rgba(255,215,109,.16)!important}.sideHero{padding:18px!important;border-radius:24px!important;background:radial-gradient(circle at 0% 100%,rgba(115,223,255,.14),transparent 42%),radial-gradient(circle at 100% 0%,rgba(255,215,109,.16),transparent 42%),linear-gradient(135deg,#1c2637,#0b1018)!important;border:1px solid rgba(255,215,109,.18)!important;box-shadow:0 16px 36px rgba(0,0,0,.28)}.sideHeroTitle{font-size:11px!important;letter-spacing:2.6px!important;color:var(--max-gold)!important}.sideHeroRoom{font-size:23px!important}
+.playerCard{position:relative;overflow:hidden;padding:14px 14px 12px 42px!important;border-radius:22px!important;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.018)),linear-gradient(180deg,#182233,#0d141d)!important;border:1px solid rgba(255,255,255,.12)!important}.playerCard.isMe{border-color:rgba(255,215,109,.26)!important;box-shadow:0 0 0 1px rgba(255,215,109,.10),0 16px 30px rgba(0,0,0,.18)!important}.rankBadge{position:absolute;left:10px;top:12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(180deg,#ffe6a0,#dca93b);color:#1a1307;font-size:11px;font-weight:1000;box-shadow:0 8px 14px rgba(0,0,0,.18)}.wealthTrack{position:relative;margin-top:7px;height:6px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}.wealthTrack i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--max-gold),#ffefb6);box-shadow:0 0 14px rgba(255,215,109,.28)}
+.avatarChip{width:48px!important;height:48px!important;background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.35),transparent 32%),linear-gradient(135deg,#8f72ff,#203246 72%)!important;border-color:rgba(255,215,109,.20)!important}.roleBadge.host{background:rgba(115,223,255,.14)!important;color:#9ae9ff!important}.roleBadge.dealer{background:rgba(255,215,109,.14)!important;color:#ffe9ad!important}.roleBadge.me{background:rgba(47,227,145,.14)!important;color:#a8ffd1!important}.goldPill{background:linear-gradient(180deg,rgba(255,215,109,.18),rgba(255,215,109,.07))!important;border-color:rgba(255,215,109,.28)!important;color:var(--max-gold)!important}
+.gameArea.lv10Stage{min-height:1000px!important;border-radius:40px!important;background:radial-gradient(circle at 50% 0%,rgba(255,215,109,.16),transparent 18%),radial-gradient(circle at 16% 20%,rgba(142,114,255,.13),transparent 24%),radial-gradient(circle at 84% 18%,rgba(115,223,255,.09),transparent 24%),linear-gradient(180deg,#111827 0%,#070b12 100%)!important;border:1px solid rgba(255,215,109,.14)!important;box-shadow:0 36px 100px rgba(0,0,0,.54),inset 0 1px 0 rgba(255,255,255,.07)!important;overflow:hidden}.royaleVignette{background:radial-gradient(ellipse at center, transparent 34%, rgba(0,0,0,.52) 100%)!important}.royaleSpotlight{filter:blur(10px)!important}.royaleParticles i{width:5px!important;height:5px!important;background:rgba(255,215,109,.85)!important;box-shadow:0 0 14px rgba(255,215,109,.85)!important}
+.gameHud{position:absolute!important;left:50%!important;right:auto!important;transform:translateX(-50%)!important;top:12px!important;width:min(1080px,calc(100% - 290px))!important;display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px!important;z-index:18!important}.hudItem{flex:1 1 120px!important;min-width:118px!important;max-width:162px!important;padding:8px 10px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.018)),rgba(8,12,18,.74)!important;border:1px solid rgba(255,215,109,.11)!important;box-shadow:0 10px 24px rgba(0,0,0,.20)!important}.hudItem:after{opacity:.5!important}.hudLabel{font-size:9px!important;letter-spacing:1.15px!important;margin-bottom:3px!important;color:#efcf79!important}.hudLabel b{font-size:11px}.hudValue{font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.goldText{color:var(--max-gold)!important}
+.phaseBanner{top:74px!important;padding:9px 16px!important;border-radius:999px!important;background:linear-gradient(180deg,rgba(18,24,34,.92),rgba(8,11,18,.90))!important;border:1px solid rgba(255,215,109,.16)!important;box-shadow:0 14px 30px rgba(0,0,0,.25)!important;font-size:12px!important;max-width:390px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.phaseBanner .phaseDot{width:7px!important;height:7px!important}
+.majorBanner{position:absolute;left:50%;top:112px;transform:translateX(-50%) scale(.96);z-index:22;width:min(480px,84%);padding:18px 20px;border-radius:26px;border:1px solid rgba(255,255,255,.10);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,12,18,.86);backdrop-filter:blur(14px);box-shadow:0 22px 50px rgba(0,0,0,.34);opacity:0;pointer-events:none}.majorBanner.show{opacity:1;transform:translateX(-50%) scale(1);transition:.28s ease}.majorBanner.good{border-color:rgba(47,227,145,.24)}.majorBanner.bad{border-color:rgba(255,107,107,.26)}.majorBannerKicker{font-size:10px;font-weight:1000;letter-spacing:2px;color:var(--max-gold);text-align:center;margin-bottom:6px}.majorBannerTitle{font-size:30px;font-weight:1000;letter-spacing:-1px;color:#fff;text-align:center}.majorBannerText{font-size:13px;line-height:1.4;color:#dce7e2;text-align:center;margin-top:6px}
+.tableMiniPot{position:absolute;left:50%;top:198px;transform:translateX(-50%);z-index:15;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),rgba(9,13,20,.80);border:1px solid rgba(255,215,109,.14);box-shadow:0 14px 28px rgba(0,0,0,.22)}.miniPotBlock{display:flex;flex-direction:column;align-items:center;min-width:74px}.miniPotBlock span{font-size:9px;font-weight:1000;letter-spacing:1.4px;color:#efcf79}.miniPotBlock b{font-size:15px;color:#fff}.miniPotSep{width:1px;height:24px;background:rgba(255,255,255,.10)}
+.toastStack{right:18px!important;top:122px!important;max-width:248px!important;gap:8px!important;z-index:21!important}.toast{padding:10px 12px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,12,17,.92)!important}.toastTitle{font-size:12px!important}.toastText{font-size:11px!important;line-height:1.32!important}
+.resultBox{left:auto!important;right:18px!important;top:232px!important;transform:none!important;width:min(320px,28%)!important;max-height:250px!important;padding:12px!important;border-radius:22px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(9,13,20,.84)!important;border:1px solid rgba(255,215,109,.14)!important;z-index:17!important}.resultBox h3{font-size:16px!important;margin-bottom:10px!important}.result{display:grid!important;grid-template-columns:38px minmax(0,1fr) auto;align-items:center!important;gap:10px!important;padding:10px 12px!important;border-radius:14px!important}.resultAvatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#8f72ff,#1d2c3a);color:#fff;font-weight:1000;border:1px solid rgba(255,255,255,.12)}.resultBody{min-width:0}.resultBody b{display:block;color:#fff}.gold.gain{color:#9ef5c5!important}.gold.loss{color:#ffc1c1!important}.gold.neutral{color:#ffe8ae!important}
+.roundTable{bottom:118px!important;height:662px!important;width:min(1240px,99%)!important;border:16px solid rgba(105,61,30,.98)!important;border-radius:36px!important;background:radial-gradient(ellipse at 50% 34%, rgba(74,255,164,.18), transparent 28%),radial-gradient(ellipse at 50% 55%, #1da567 0%, #11704b 50%, #083929 100%)!important;box-shadow:inset 0 0 0 3px rgba(255,255,255,.05),inset 0 0 80px rgba(255,255,255,.03),inset 0 -100px 120px rgba(0,0,0,.24),0 44px 90px rgba(0,0,0,.52),0 0 0 1px rgba(255,215,109,.10)!important;overflow:hidden}.tableFrameLight{position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(255,215,109,.18), transparent 34%);pointer-events:none}.tableFrameInner{position:absolute;inset:18px 24px 28px;border-radius:24px;border:1px solid rgba(255,215,109,.13);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}.tableBrand{top:38.5%!important;font-size:42px!important;color:rgba(255,255,255,.12)!important}.tableSubBrand{top:48%!important;font-size:11px!important;color:rgba(255,215,109,.20)!important}.deckShoe{top:45%!important;right:15%!important;transform:rotate(-7deg) scale(.96)!important}.potTower{top:56%!important;left:17%!important;transform:scale(.92)!important}
+.leftRailDecor,.rightRailDecor{position:absolute;top:238px;width:16px;height:420px;border-radius:999px;background:linear-gradient(180deg,rgba(255,215,109,.24),rgba(255,255,255,.03),rgba(255,215,109,.24));opacity:.65;pointer-events:none}.leftRailDecor{left:18px}.rightRailDecor{right:18px}
+.playerEdge{height:258px!important;background:radial-gradient(ellipse at 50% 0%, rgba(255,215,109,.12), transparent 58%),linear-gradient(180deg,rgba(151,94,48,.24),rgba(70,34,14,.98) 54%,rgba(27,12,5,1))!important}.playerShadow{bottom:162px!important}.seat{width:214px!important;min-height:150px!important;padding:12px!important;border-radius:28px!important;background:radial-gradient(circle at 100% 0%,rgba(255,215,109,.09),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.02)),linear-gradient(180deg,#172233,#0c121a)!important;border:1px solid rgba(255,255,255,.13)!important;box-shadow:0 24px 44px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.06)!important}.seat.dealer{width:234px!important;top:146px!important;background:radial-gradient(circle at 100% 0%,rgba(255,215,109,.16),transparent 40%),linear-gradient(180deg,#2d2118,#15100c)!important;border-color:rgba(255,215,109,.24)!important}.seat.s1{left:2.2%!important;top:324px!important;transform:scale(.93)!important}.seat.s2{right:2.2%!important;top:324px!important;transform:scale(.93)!important}.seat.s3{left:11.8%!important;top:204px!important;transform:scale(.80)!important}.seat.s4{right:11.8%!important;top:204px!important;transform:scale(.80)!important}.seat.s5{top:346px!important;transform:translateX(-50%) scale(.86)!important}.seat.s6{top:214px!important;transform:translateX(-50%) scale(.74)!important}.seat.activeTurn{box-shadow:0 24px 44px rgba(0,0,0,.34),0 0 30px rgba(255,215,109,.26)!important}.seatProfile{gap:10px!important}.seatAvatar,.myAvatar{width:46px!important;height:46px!important;font-size:14px!important;background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.34),transparent 32%),linear-gradient(135deg,#8f72ff,#24364a 72%)!important;border-color:rgba(255,215,109,.20)!important}.dealerAvatar{background:radial-gradient(circle at 28% 24%,rgba(255,255,255,.34),transparent 32%),linear-gradient(135deg,#ffcf6b,#4a3420 72%)!important}.seatName{font-size:13px!important}.seatRole,.statusBadge,.pointBadge,.goldMini,.specialBadge{font-size:10px!important;padding:4px 8px!important;border-radius:999px!important}.seat .cards{gap:6px!important}.seat .card{width:46px!important;height:66px!important}.myHandTray{width:min(1030px,98%)!important;min-height:226px!important;padding:20px 24px 24px!important;border-radius:40px 40px 22px 22px!important;background:radial-gradient(circle at 100% 0%,rgba(255,215,109,.10),transparent 42%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),linear-gradient(180deg,#172232,#0b111a)!important;border:1px solid rgba(255,215,109,.16)!important;box-shadow:0 -18px 48px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.07)!important}.myHandTray:before{content:'PRIVATE HAND • ROYALE VIEW'!important;color:var(--max-gold)!important;border-color:rgba(255,215,109,.20)!important}.myHandTray .card{width:82px!important;height:118px!important}.myCards{gap:12px!important}
+.card{border-radius:14px!important;background:linear-gradient(135deg,#ffffff,#f2f5f7)!important;box-shadow:0 10px 18px rgba(0,0,0,.20)!important}.card:after{background:linear-gradient(135deg, rgba(255,255,255,.28), rgba(255,255,255,0) 40%)!important}.card.back{background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.20),transparent 32%),repeating-linear-gradient(45deg,rgba(255,255,255,.11) 0 6px,rgba(255,255,255,0) 6px 12px),linear-gradient(135deg,#264fee,#0e226d)!important}
+.controls{bottom:282px!important;min-width:min(720px,88%)!important;padding:12px 14px!important;border-radius:24px!important;background:radial-gradient(circle at 100% 0%,rgba(255,215,109,.10),transparent 40%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),linear-gradient(180deg,#172232,#0b111a)!important;border:1px solid rgba(255,215,109,.13)!important;z-index:17!important}.actionHeader{font-size:11px!important;letter-spacing:1.6px!important;color:var(--max-gold)!important}.actionBody{gap:6px!important}.controls button{min-width:118px!important;min-height:42px!important;padding:10px 14px!important;font-size:13px!important;border-radius:999px!important}.controls .note{padding:10px 12px!important;font-size:13px!important;min-width:0!important}
+.liveChatFeed{left:16px!important;bottom:16px!important;width:min(260px,26%)!important;max-height:156px!important;padding:10px!important;border-radius:18px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,12,18,.88)!important;border:1px solid rgba(255,215,109,.12)!important}.liveChatFeed:before{font-size:10px!important;margin-bottom:6px!important}.liveChatLine{font-size:11px!important;margin:3px 0!important}.tableChatDock{right:16px!important;bottom:16px!important;z-index:30!important}.chatToggleBtn{width:48px!important;height:48px!important;font-size:18px!important}.tableChatPanel{width:min(280px,68vw)!important;padding:6px!important;background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),rgba(8,12,18,.94)!important;border:1px solid rgba(255,215,109,.13)!important}.tableChatPanel input{font-size:12px!important;padding:9px 12px!important}.tableChatPanel button{font-size:12px!important;padding:9px 12px!important}.chatBubble{max-width:148px!important;font-size:11px!important;padding:7px 9px!important;border-radius:14px!important}
+@media(max-width:1280px){.gameHud{width:min(940px,calc(100% - 260px))!important}.resultBox{width:min(300px,30%)!important}}
+@media(max-width:1120px){.grid{grid-template-columns:1fr!important}.sidebar.panel{position:relative!important;top:auto!important}.gameHud{width:min(820px,calc(100% - 36px))!important}.resultBox{right:14px!important;width:280px!important}.liveChatFeed{width:240px!important}}
+@media(max-width:940px){.gameHud{position:relative!important;left:auto!important;top:auto!important;transform:none!important;width:100%!important;justify-content:flex-start!important;margin-bottom:8px!important}.hudItem{max-width:none!important;min-width:calc(50% - 6px)!important}.phaseBanner,.majorBanner,.tableMiniPot,.toastStack,.resultBox{position:relative!important;left:auto!important;right:auto!important;top:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:8px 0!important}.majorBannerTitle{text-align:left!important;font-size:24px!important}.roundTable{height:340px!important;clip-path:none!important}.tableBrand,.tableSubBrand,.tableChip,.tableGlow,.deckShoe,.potTower,.tableFrameLight,.tableFrameInner,.leftRailDecor,.rightRailDecor,.royaleWatermark,.royaleParticles,.royaleSpotlight,.royaleVignette{display:none!important}.controls,.myHandTray,.liveChatFeed{width:100%!important;position:relative!important;bottom:auto!important;left:auto!important}.seat,.myHandTray{width:100%!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;transform:none!important;margin:10px 0!important}.tableChatDock{position:fixed!important}.playerEdge,.playerShadow{display:none!important}}
+
+
+/* ===================== FINAL HTML LIMIT: CINEMATIC FX LAYER ===================== */
+.fxLayer{
+  position:absolute;
+  inset:0;
+  z-index:60;
+  pointer-events:none;
+  overflow:hidden;
+}
+.settingsPanel{
+  position:absolute;
+  right:18px;
+  top:18px;
+  z-index:70;
+  width:300px;
+  padding:14px;
+  border-radius:22px;
+  background:
+    linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02)),
+    rgba(7,11,17,.94);
+  border:1px solid rgba(255,215,109,.18);
+  box-shadow:0 24px 60px rgba(0,0,0,.38);
+  backdrop-filter:blur(14px);
+}
+.settingsHead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  margin-bottom:10px;
+}
+.settingRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  padding:11px 0;
+  border-top:1px solid rgba(255,255,255,.08);
+  color:#eef8f4;
+  font-size:14px;
+  font-weight:900;
+}
+.settingRow input{
+  width:auto!important;
+  margin:0!important;
+  transform:scale(1.15);
+}
+.flyCardFx{
+  position:absolute;
+  width:58px;
+  height:82px;
+  border-radius:12px;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.96),#edf3f6);
+  border:1px solid rgba(0,0,0,.12);
+  box-shadow:0 20px 42px rgba(0,0,0,.35);
+  display:grid;
+  place-items:center;
+  color:#14171a;
+  font-size:28px;
+  font-weight:1000;
+  transform-origin:center;
+  animation:flyCardUltimate .78s cubic-bezier(.18,.72,.22,1) forwards;
+}
+.flyCardFx span{
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.65));
+}
+@keyframes flyCardUltimate{
+  0%{transform:translate(0,0) rotate(-18deg) scale(.52);opacity:0}
+  12%{opacity:1}
+  70%{transform:translate(calc(var(--dx)*.86),calc(var(--dy)*.86)) rotate(12deg) scale(1.02);opacity:1}
+  100%{transform:translate(var(--dx),var(--dy)) rotate(0deg) scale(.72);opacity:0}
+}
+.chipBurstFx{
+  position:absolute;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:linear-gradient(180deg,#ffe7a2,#d49d2e);
+  border:3px dashed rgba(255,255,255,.72);
+  box-shadow:0 12px 20px rgba(0,0,0,.28);
+  animation:chipBurstUltimate .85s cubic-bezier(.16,.85,.34,1) forwards;
+}
+.chipBurstFx.bad{
+  background:linear-gradient(180deg,#ff8a8a,#c53838);
+}
+@keyframes chipBurstUltimate{
+  0%{transform:translate(-50%,-50%) scale(.45);opacity:0}
+  12%{opacity:1}
+  100%{transform:translate(calc(-50% + var(--cx)),calc(-50% + var(--cy))) scale(.78) rotate(520deg);opacity:0}
+}
+.screenFlash{
+  position:absolute;
+  inset:0;
+  z-index:61;
+  pointer-events:none;
+  animation:screenFlashUltimate .55s ease forwards;
+}
+.screenFlash.win{background:radial-gradient(circle at center,rgba(47,227,145,.28),transparent 62%)}
+.screenFlash.lose{background:radial-gradient(circle at center,rgba(255,107,107,.24),transparent 62%)}
+.screenFlash.gold{background:radial-gradient(circle at center,rgba(255,215,109,.22),transparent 62%)}
+@keyframes screenFlashUltimate{
+  0%{opacity:0}
+  22%{opacity:1}
+  100%{opacity:0}
+}
+.majorBanner.show{
+  animation:majorBannerUltimate .38s cubic-bezier(.18,.85,.24,1);
+}
+@keyframes majorBannerUltimate{
+  0%{transform:translateX(-50%) translateY(-12px) scale(.88);opacity:0}
+  68%{transform:translateX(-50%) translateY(0) scale(1.04);opacity:1}
+  100%{transform:translateX(-50%) translateY(0) scale(1);opacity:1}
+}
+.result.winResult{
+  animation:resultWinGlow 1.1s ease-in-out infinite alternate;
+}
+@keyframes resultWinGlow{
+  from{box-shadow:0 0 0 rgba(47,227,145,0)}
+  to{box-shadow:0 0 18px rgba(47,227,145,.16)}
+}
+.controls button.good{
+  position:relative;
+  overflow:hidden;
+}
+.controls button.good:after{
+  content:"";
+  position:absolute;
+  inset:-30% -80%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  transform:translateX(-60%) rotate(18deg);
+  animation:buttonShine 2.7s ease-in-out infinite;
+}
+@keyframes buttonShine{
+  0%,55%{transform:translateX(-70%) rotate(18deg)}
+  85%,100%{transform:translateX(80%) rotate(18deg)}
+}
+.myHandTray.activeTurn:after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  border:1px solid rgba(255,215,109,.25);
+  animation:activeHandRing 1.4s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes activeHandRing{
+  0%,100%{box-shadow:0 0 0 rgba(255,215,109,0)}
+  50%{box-shadow:0 0 28px rgba(255,215,109,.28)}
+}
+.lowFx .royaleParticles,
+.lowFx .royaleSpotlight,
+.lowFx .flyCardFx,
+.lowFx .chipBurstFx,
+.lowFx .screenFlash{
+  display:none!important;
+}
+.lowFx *{
+  animation-duration:.001s!important;
+  transition-duration:.001s!important;
+}
+@media(max-width:940px){
+  .settingsPanel{
+    position:fixed;
+    left:12px;
+    right:12px;
+    top:12px;
+    width:auto;
+  }
+}
+
+
+/* Chat visibility fix */
+.liveChatFeed{
+  pointer-events:auto!important;
+  overflow:auto!important;
+}
+.liveChatLine{
+  white-space:normal!important;
+  overflow:visible!important;
+  text-overflow:clip!important;
+  padding:5px 6px!important;
+  border-radius:10px!important;
+}
+.liveChatLine.me{
+  background:rgba(47,227,145,.10)!important;
+}
+.chatBubble{
+  display:block!important;
+  opacity:1!important;
+}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="logo">XÌ DÁCH ROYALE</div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+      <button class="secondary" onclick="toggleMusic()" id="musicBtn">🔊 Bật nhạc</button>
+      <button class="secondary" onclick="toggleSettingsPanel()">⚙️ Cài đặt</button>
+      <label class="tag" style="display:flex;align-items:center;gap:8px">
+        Âm lượng <input id="volumeSlider" class="volume" type="range" min="0" max="100" value="20" oninput="setVolume(this.value)">
+        <span id="volumeText">20%</span>
+      </label>
+      <span class="tag">MAX Royale • Ultimate Commercial UI</span>
+    </div>
+  </div>
+
+  <audio id="bgMusic" preload="auto"><source src="music1.mp3" type="audio/mpeg"></audio>
+  <div id="message"></div>
+
+  <section id="login" class="panel">
+    <h2>1. Nhập tên người chơi</h2>
+    <div class="small">Bản Secure dùng tài khoản ẩn danh Firebase. Người tạo phòng là host/admin cố định.</div>
+    <input id="nameInput" placeholder="Ví dụ: Tuấn">
+    <button onclick="saveName()">Tiếp tục</button>
+  </section>
+
+  <section id="lobby" class="panel hidden">
+    <h2>2. Tạo hoặc vào phòng</h2>
+    <div class="note">Tên: <b id="nameView"></b> • UID: <span id="uidView" class="copy"></span></div>
+    <button class="good" onclick="createRoom()">Tạo phòng mới</button>
+    <button class="secondary" onclick="clearName()">Đổi tên</button>
+    <input id="roomInput" placeholder="Nhập mã phòng">
+    <button onclick="joinRoom()">Vào phòng</button>
+  </section>
+
+  <section id="game" class="grid hidden">
+    <aside class="panel sidebar">
+      <div class="sideHero"><div class="sideHeroTitle">ROYAL TABLE MAX</div><div class="sideHeroRoom">Phòng <span class="copy" id="roomView"></span></div></div>
+      <div class="note">Trải nghiệm true game pro: giao diện theo phong cách casino hiện đại, HUD rõ ràng, bàn chơi sắc nét, chat realtime và quyền quản trị an toàn. Admin chỉ quản trị bàn chứ không nhìn bài nhà khác.</div>
+      <div class="small">Người chơi thường chỉ gửi yêu cầu rút/dằn. Không được sửa vàng, bài, deck, kết quả.</div>
+
+      <h3 style="margin-top:14px">Người chơi</h3>
+      <div id="players"></div>
+
+      <div id="hostBox" class="hidden">
+        <h3>Quyền host/admin</h3>
+        <input id="grantInput" type="number" value="50" placeholder="Số vàng cấp">
+        <button class="good" onclick="addBot()">Thêm máy test</button>
+        <button class="danger" onclick="deleteRoom()">Xóa phòng</button>
+      </div>
+
+      <h3>Nhật ký</h3>
+      <div class="log" id="log"></div>
+    </aside>
+
+    <main class="gameArea lv10Stage ultimateStage">
+      <div class="fxLayer" id="fxLayer"></div>
+      <div class="settingsPanel hidden" id="settingsPanel">
+        <div class="settingsHead"><b>Game Settings</b><button class="secondary smallBtn" onclick="toggleSettingsPanel()">Đóng</button></div>
+        <label class="settingRow"><span>Âm thanh hiệu ứng</span><input id="sfxToggle" type="checkbox" onchange="setSfx(this.checked)"></label>
+        <label class="settingRow"><span>Hiệu ứng mạnh</span><input id="fxToggle" type="checkbox" onchange="setFx(this.checked)"></label>
+        <div class="small">Tắt hiệu ứng nếu máy yếu hoặc điện thoại bị lag.</div>
+      </div>
+      <div class="royaleVignette"></div>
+      <div class="royaleSpotlight left"></div>
+      <div class="royaleSpotlight right"></div>
+      <div class="royaleParticles"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="gameHud" id="gameHud"></div>
+      <div class="phaseBanner hidden" id="phaseBanner"></div>
+      <div class="majorBanner hidden" id="majorBanner"></div>
+      <div class="tableMiniPot" id="tableMiniPot"></div>
+      <div class="toastStack" id="toastStack"></div>
+      <div class="resultBox hidden" id="results"></div>
+      <div class="roundTable"><div class="tableFrameLight"></div><div class="tableFrameInner"></div>
+        <div class="tableBrand">XÌ DÁCH CASINO</div>
+        <div class="tableSubBrand">BLACKJACK VIETNAM • ONLINE TABLE</div>
+        <div class="tableChip chipA"></div>
+        <div class="tableChip chipB"></div>
+        <div class="tableChip chipC"></div>
+        <div class="tableGlow glowA"></div>
+        <div class="tableGlow glowB"></div>
+        <div class="deckShoe"><span></span><span></span><span></span></div>
+        <div class="potTower"><em></em><em></em><em></em></div>
+      </div>
+      <div class="playerEdge"></div>
+      <div class="playerShadow"></div><div class="leftRailDecor"></div><div class="rightRailDecor"></div>
+      <div id="dealerSeat" class="seat dealer"></div>
+      <div id="seats"></div>
+      <div class="royaleWatermark">VIET BLACKJACK</div>
+      <div id="actions" class="controls"></div>
+      <div class="liveChatFeed" id="liveChatFeed"></div>
+      <div class="tableChatDock">
+        <button class="chatToggleBtn" onclick="toggleTableChat()">💬</button>
+        <div class="tableChatPanel hidden" id="tableChatPanel">
+          <input id="tableChatInput" maxlength="150" placeholder="Nhập chat rồi Enter...">
+          <button class="good" onclick="sendTableChat()">Gửi</button>
+        </div>
+      </div>
+      <div id="mySeat" class="myHandTray"></div>
+    </main>
+  </section>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyCJSaly9QCQmYjQaTb7ixQvow-AQ7IJbFg",
+  authDomain: "xi-dach-online-7b2fa.firebaseapp.com",
+  databaseURL: "https://xi-dach-online-7b2fa-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "xi-dach-online-7b2fa",
+  storageBucket: "xi-dach-online-7b2fa.firebasestorage.app",
+  messagingSenderId: "559802924884",
+  appId: "1:559802924884:web:211e4e5fdf1116e73552c1"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.database();
+const $=id=>document.getElementById(id);
+
+let uid=null, playerName=localStorage.getItem("xd_secure_name")||"";
+let roomCode="", room=null, privateRoom=null, myHand=[], roomRef=null, privateRef=null, myHandRef=null, chatRef=null, hostTimer=null;
+let lastPhase="", lastTurn="", lastBannerText="";
+let prevRoomSnapshot=null, prevMyHandLen=0, shownResultKeys="";
+let audioCtx=null,musicOn=false,masterVolume=Number(localStorage.getItem("xd_music_volume")||20)/100,chillTimer=null;
+let sfxOn=(localStorage.getItem("xd_sfx_on")||"1")==="1";
+let fxOn=(localStorage.getItem("xd_fx_on")||"1")==="1";
+let musicTracks=["music1.mp3","music2.mp3","music3.mp3"];
+let currentTrackIndex=Number(localStorage.getItem("xd_music_track")||0);
+
+function msg(text,type="ok"){$("message").innerHTML=text?`<div class="${type}">${text}</div>`:"";}
+auth.signInAnonymously().catch(e=>msg("Lỗi đăng nhập ẩn danh: "+escapeHtml(e.message),"err"));
+auth.onAuthStateChanged(user=>{if(!user)return;uid=user.uid;$("uidView")&&($("uidView").textContent=uid.slice(0,8));if(playerName){$("nameInput").value=playerName;showLobby();}});
+
+function saveName(){const name=$("nameInput").value.trim().slice(0,20);if(!name){msg("Nhập tên trước.","err");return;}playerName=name;localStorage.setItem("xd_secure_name",name);showLobby();}
+function showLobby(){$("login").classList.add("hidden");$("lobby").classList.remove("hidden");$("nameView").textContent=playerName;$("uidView").textContent=(uid||"").slice(0,8);msg("");}
+function clearName(){localStorage.removeItem("xd_secure_name");location.reload();}
+
+async function createRoom(){
+  try{
+    if(!uid)return msg("Đang đăng nhập ẩn danh, chờ 1 chút.","err");
+    const code=Math.random().toString(36).slice(2,7).toUpperCase(), now=Date.now();
+    const publicRoom={code,hostUid:uid,dealerUid:uid,phase:"lobby",round:0,revealed:false,createdAt:now,
+      players:{[uid]:{uid,name:playerName,gold:200,status:"waiting",seat:0,handCount:0,joinedAt:now}},
+      log:[playerName+" tạo phòng và là host/admin."]};
+    const privateData={deck:[],hands:{[uid]:[]}};
+    await db.ref("rooms/"+code).set(publicRoom);
+    await db.ref("roomPrivate/"+code).set(privateData);
+    enterRoom(code);
+  }catch(e){msg("Không tạo được phòng: "+escapeHtml(e.message)+"<br>Kiểm tra Rules đã đúng Secure chưa.","err");}
+}
+async function joinRoom(){
+  try{
+    const code=$("roomInput").value.trim().toUpperCase(); if(!code)return msg("Nhập mã phòng.","err");
+    const snap=await db.ref("rooms/"+code).once("value"); if(!snap.exists())return msg("Không tìm thấy phòng.","err");
+    await db.ref(`rooms/${code}/joinRequests/${uid}`).set({uid,name:playerName,createdAt:Date.now()});
+    enterRoom(code);
+    msg("Đã gửi yêu cầu vào bàn. Host đang xử lý tự động.");
+  }catch(e){msg("Không vào được phòng: "+escapeHtml(e.message),"err");}
+}
+function enterRoom(code){
+  roomCode=code;$("lobby").classList.add("hidden");$("game").classList.remove("hidden");$("roomView").textContent=code;
+  if(roomRef)roomRef.off(); if(privateRef)privateRef.off(); if(myHandRef)myHandRef.off(); if(chatRef)chatRef.off(); if(hostTimer)clearInterval(hostTimer);
+  roomRef=db.ref("rooms/"+code); roomRef.on("value",s=>{const next=s.val(); if(!next){alert("Phòng đã bị xóa");location.reload();return;} handleRoomDelta(prevRoomSnapshot,next); prevRoomSnapshot=JSON.parse(JSON.stringify(next)); room=next; render();});
+  myHandRef=db.ref(`roomPrivate/${code}/hands/${uid}`); myHandRef.on("value",s=>{const nextHand=s.val()||[]; if(prevMyHandLen && nextHand.length>prevMyHandLen){playSfx('draw'); animateMyHandTray();} prevMyHandLen=nextHand.length; myHand=nextHand; render();});
+  privateRef=db.ref("roomPrivate/"+code);
+  privateRef.on("value",s=>{if(room&&room.hostUid===uid){privateRoom=s.val()||{};}});
+  chatRef=db.ref(`rooms/${code}/chat`);
+  chatRef.limitToLast(30).on("value",s=>{
+    if(!room)return;
+    room.chat=s.val()||{};
+    renderLiveChatFeed();
+    renderTable();
+  });
+  hostTimer=setInterval(hostLoop,700);
+}
+
+function isHost(){return room&&room.hostUid===uid}
+function isDealer(){return room&&room.dealerUid===uid}
+function allPlayers(){return Object.values(room?.players||{}).sort((a,b)=>(a.joinedAt||0)-(b.joinedAt||0))}
+function children(){return allPlayers().filter(p=>p.uid!==room.dealerUid)}
+
+function render(){
+  if(!room)return;
+  $("hostBox").classList.toggle("hidden",!isHost());
+  renderPlayers();renderLog();renderTable();renderGameHud();renderPhaseBanner();renderLiveChatFeed();renderActions();renderResults();
+}
+function renderPlayers(){
+  const ordered=[...allPlayers()].sort((a,b)=>(b.gold||0)-(a.gold||0));
+  $("players").innerHTML=ordered.map((p,i)=>{
+    const initials=(p.name||"N").split(/\s+/).map(x=>x[0]||"").slice(0,2).join("").toUpperCase();
+    const badges=[];
+    if(p.uid===room.hostUid) badges.push('<span class="roleBadge host">Host</span>');
+    if(p.uid===room.dealerUid) badges.push('<span class="roleBadge dealer">Cái</span>');
+    if(p.uid===uid) badges.push('<span class="roleBadge me">Bạn</span>');
+    const maxGold=Math.max(200,...ordered.map(x=>Number(x.gold||0)));
+    const fill=Math.max(8,Math.min(100,Math.round((Number(p.gold||0)/maxGold)*100)));
+    return `<div class="playerCard ${p.uid===uid?'isMe':''}">
+      <div class="rankBadge">#${i+1}</div>
+      <div class="playerMain">
+        <div class="avatarChip">${escapeHtml(initials)}</div>
+        <div class="playerInfo">
+          <div class="playerTopLine"><span class="name">${escapeHtml(p.name)}</span><span class="roleWrap">${badges.join('')}</span></div>
+          <div class="small">${statusText(p.status)} • ${(p.handCount||0)} lá • cược ${(p.bet||0)}v</div>
+          <div class="wealthTrack"><i style="width:${fill}%"></i></div>
+        </div>
+      </div>
+      <div class="playerRight">
+        <div class="goldPill">${p.gold||0}v</div>
+        ${isHost()?`<button class="secondary smallBtn" onclick="grantGold('${p.uid}')">Cấp</button>`:""}
+      </div>
+    </div>`;
+  }).join("");
+}
+function renderLog(){const logs=room.log||[];$("log").innerHTML=logs.slice(-50).map(x=>`<div>${escapeHtml(x)}</div>`).join("");$("log").scrollTop=$("log").scrollHeight;}
+
+
+function renderGameHud(){
+  const box=$("gameHud");
+  if(!box||!room) return;
+  const players=allPlayers();
+  const dealerName=room.players?.[room.dealerUid]?.name||"-";
+  const phaseMap={lobby:"Phòng chờ",players:"Lượt người chơi",dealer:"Lượt cái",ready_settle:"Chờ xét",settled:"Đã xét"};
+  const pot=players.reduce((s,p)=>s+Number(p.bet||0),0);
+  const active=players.filter(p=>(p.gold||0)>0).length;
+  const me=room.players?.[uid];
+  const myGold=me?.gold||0;
+  const turnName=room.currentTurn&&room.players?.[room.currentTurn]?.name?room.players[room.currentTurn].name:(room.phase==='dealer'?dealerName:'-');
+  const items=[
+    ['🎴','Phòng', room.code||roomCode],
+    ['♻️','Vòng', String(room.round||0)],
+    ['🪙','Pot', `${pot} vàng`],
+    ['👑','Cái', dealerName],
+    ['🎯','Lượt', turnName],
+    ['💰','Bạn', `${myGold} vàng`],
+    ['👥','Bàn', `${players.length}/${active} hoạt động`],
+    ['📌','Trạng thái', phaseMap[room.phase]||room.phase||'-']
+  ];
+  box.innerHTML=items.map(([icon,label,val])=>`<div class="hudItem"><span class="hudLabel"><b>${icon}</b> ${label}</span><span class="hudValue ${label==='Pot'||label==='Bạn'?'goldText':''}">${escapeHtml(String(val))}</span></div>`).join('');
+  const mini=$("tableMiniPot");
+  if(mini){
+    mini.innerHTML=`<div class="miniPotBlock"><span>POT</span><b>${pot}v</b></div><div class="miniPotSep"></div><div class="miniPotBlock"><span>ROUND</span><b>${room.round||0}</b></div>`;
+  }
+}
+
+function renderLiveChatFeed(){
+  const box=$("liveChatFeed");
+  if(!box||!room)return;
+  const chat=room.chat||{};
+  const arr=Object.entries(chat)
+    .map(([id,m])=>({id,...m}))
+    .sort((a,b)=>(a.time||0)-(b.time||0))
+    .slice(-8);
+  if(!arr.length){
+    box.innerHTML='<div class="liveChatLine">Chưa có tin nhắn...</div>';
+    return;
+  }
+  box.innerHTML=arr.map(m=>`<div class="liveChatLine ${m.uid===uid?"me":""}"><b>${escapeHtml(m.name||"Người chơi")}:</b> ${escapeHtml(m.text||"")}</div>`).join("");
+  box.scrollTop=box.scrollHeight;
+}
+
+function latestChatFor(playerUid){
+  if(!room||!room.chat)return null;
+  const arr=Object.entries(room.chat)
+    .map(([id,m])=>({id,...m}))
+    .filter(m=>m.uid===playerUid)
+    .sort((a,b)=>(b.time||0)-(a.time||0));
+  return arr[0]||null;
+}
+function chatBubbleHtml(playerUid){
+  const m=latestChatFor(playerUid);
+  if(!m)return "";
+  return `<div class="chatBubble ${m.uid===uid?"me":""}">
+    <div class="chatMiniName">${escapeHtml(m.name||"Người chơi")}</div>
+    ${escapeHtml(m.text||"")}
+  </div>`;
+}
+function toggleTableChat(){
+  const panel=$("tableChatPanel");
+  if(!panel)return;
+  panel.classList.toggle("hidden");
+  if(!panel.classList.contains("hidden")){
+    setTimeout(()=>{$("tableChatInput")&&$("tableChatInput").focus();},50);
+  }
+}
+async function sendTableChat(){
+  try{
+    const input=$("tableChatInput");
+    const text=(input.value||"").trim().slice(0,150);
+    if(!text)return;
+    input.value="";
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.add("hidden");
+    await db.ref(`rooms/${roomCode}/chat`).push({
+      uid,
+      name:playerName||room?.players?.[uid]?.name||"Người chơi",
+      text,
+      time:firebase.database.ServerValue.TIMESTAMP,
+      clientTime:Date.now()
+    });
+  }catch(e){
+    msg("Không gửi được chat: "+escapeHtml(e.message),"err");
+  }
+}
+
+function showToast(title,text,type='info'){
+  const stack=$("toastStack"); if(!stack) return;
+  const el=document.createElement('div');
+  el.className=`toast ${type}`;
+  el.innerHTML=`<div class="toastTitle">${escapeHtml(title)}</div><div class="toastText">${escapeHtml(text)}</div>`;
+  stack.appendChild(el);
+  requestAnimationFrame(()=>el.classList.add('show'));
+  setTimeout(()=>{el.classList.remove('show');setTimeout(()=>el.remove(),320);},2800);
+}
+function showMajorBanner(title,text,type='info'){
+  const box=$("majorBanner"); if(!box) return;
+  box.className=`majorBanner ${type}`;
+  box.innerHTML=`<div class="majorBannerKicker">${type==='good'?'THÔNG BÁO CHIẾN THẮNG':type==='bad'?'CẢNH BÁO BÀN CHƠI':'BÀN ROYALE'}</div><div class="majorBannerTitle">${escapeHtml(title)}</div><div class="majorBannerText">${escapeHtml(text)}</div>`;
+  box.classList.remove('hidden');
+  box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+  clearTimeout(window.__majorBannerTimer);
+  window.__majorBannerTimer=setTimeout(()=>{box.classList.remove('show');setTimeout(()=>box.classList.add('hidden'),280);},2200);
+}
+
+function animateMyHandTray(){
+  const el=$("mySeat"); if(!el) return;
+  el.classList.remove('pulseIn'); void el.offsetWidth; el.classList.add('pulseIn');
+}
+function pulseActionBar(){
+  const el=$("actions"); if(!el) return;
+  el.classList.remove('pulseIn'); void el.offsetWidth; el.classList.add('pulseIn');
+}
+function playSfx(type){
+  if(!sfxOn) return;
+  try{
+    const ac=getAudio();
+    if(ac.state==='suspended') ac.resume();
+    const now=ac.currentTime;
+    const osc=(f,d,t='sine',v=.02,delay=0)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,now+delay);g.gain.setValueAtTime(v*masterVolume,now+delay);g.gain.exponentialRampToValueAtTime(.0001,now+delay+d);o.connect(g);g.connect(ac.destination);o.start(now+delay);o.stop(now+delay+d);};
+    if(type==='deal'){osc(640,.06,'triangle',.03);osc(880,.08,'sine',.018,.04);}
+    else if(type==='draw'){osc(720,.05,'square',.025);osc(980,.08,'triangle',.015,.03);}
+    else if(type==='turn'){osc(540,.08,'triangle',.024);osc(760,.10,'triangle',.015,.05);}
+    else if(type==='win'){osc(660,.08,'sine',.024);osc(880,.08,'sine',.024,.07);osc(1180,.16,'triangle',.018,.14);}
+    else if(type==='lose'){osc(330,.12,'sawtooth',.02);osc(220,.18,'triangle',.016,.08);}
+    else if(type==='reveal'){osc(520,.07,'triangle',.02);osc(1040,.11,'sine',.014,.06);}
+    else if(type==='click'){osc(780,.04,'triangle',.016);}
+  }catch(e){}
+}
+
+function fxLayer(){return $("fxLayer");}
+function setSfx(v){
+  sfxOn=!!v;
+  localStorage.setItem("xd_sfx_on",sfxOn?"1":"0");
+  showToast("Cài đặt",sfxOn?"Đã bật SFX":"Đã tắt SFX","info");
+}
+function setFx(v){
+  fxOn=!!v;
+  localStorage.setItem("xd_fx_on",fxOn?"1":"0");
+  document.body.classList.toggle("lowFx",!fxOn);
+  showToast("Cài đặt",fxOn?"Đã bật hiệu ứng mạnh":"Đã giảm hiệu ứng","info");
+}
+function toggleSettingsPanel(){
+  const p=$("settingsPanel");
+  if(!p)return;
+  p.classList.toggle("hidden");
+  if($("sfxToggle")) $("sfxToggle").checked=sfxOn;
+  if($("fxToggle")) $("fxToggle").checked=fxOn;
+}
+function spawnFlyingCard(targetSelector=".roundTable", count=1){
+  if(!fxOn)return;
+  const layer=fxLayer(); if(!layer)return;
+  const target=document.querySelector(targetSelector)||$("mySeat")||document.querySelector(".roundTable");
+  if(!target)return;
+  const layerRect=layer.getBoundingClientRect();
+  const t=target.getBoundingClientRect();
+  const endX=t.left-layerRect.left+t.width/2;
+  const endY=t.top-layerRect.top+t.height/2;
+  for(let i=0;i<count;i++){
+    const c=document.createElement("div");
+    c.className="flyCardFx";
+    c.innerHTML='<span>♠</span>';
+    const startX=layerRect.width/2 + (Math.random()*40-20);
+    const startY=layerRect.height*.44 + (Math.random()*20-10);
+    c.style.left=startX+"px";
+    c.style.top=startY+"px";
+    c.style.setProperty("--dx",(endX-startX + (Math.random()*70-35))+"px");
+    c.style.setProperty("--dy",(endY-startY + (Math.random()*50-25))+"px");
+    c.style.animationDelay=(i*.07)+"s";
+    layer.appendChild(c);
+    setTimeout(()=>c.remove(),900+i*80);
+  }
+}
+function chipBurst(targetSelector=".roundTable", good=true){
+  if(!fxOn)return;
+  const layer=fxLayer(); if(!layer)return;
+  const target=document.querySelector(targetSelector)||document.querySelector(".roundTable");
+  if(!target)return;
+  const layerRect=layer.getBoundingClientRect(), t=target.getBoundingClientRect();
+  const x=t.left-layerRect.left+t.width/2, y=t.top-layerRect.top+t.height/2;
+  for(let i=0;i<18;i++){
+    const chip=document.createElement("div");
+    chip.className="chipBurstFx "+(good?"good":"bad");
+    chip.style.left=x+"px"; chip.style.top=y+"px";
+    const angle=(Math.PI*2*i/18)+(Math.random()*.35);
+    const dist=70+Math.random()*110;
+    chip.style.setProperty("--cx",Math.cos(angle)*dist+"px");
+    chip.style.setProperty("--cy",Math.sin(angle)*dist+"px");
+    chip.style.animationDelay=(Math.random()*.08)+"s";
+    layer.appendChild(chip);
+    setTimeout(()=>chip.remove(),1000);
+  }
+}
+function screenFlash(type="gold"){
+  if(!fxOn)return;
+  const layer=fxLayer(); if(!layer)return;
+  const f=document.createElement("div");
+  f.className="screenFlash "+type;
+  layer.appendChild(f);
+  setTimeout(()=>f.remove(),650);
+}
+function resultCinematic(goldChange,text){
+  if(goldChange>0){screenFlash("win"); chipBurst("#mySeat",true); spawnFlyingCard("#mySeat",2);}
+  else if(goldChange<0){screenFlash("lose"); chipBurst(".roundTable",false);}
+  else{screenFlash("gold");}
+}
+
+function handleRoomDelta(prev,next){
+  if(!prev||!next) return;
+  if(prev.phase!==next.phase){
+    const phaseNames={lobby:'Phòng chờ',players:'Lượt người chơi',dealer:'Lượt cái',ready_settle:'Chờ xét bài',settled:'Đã xét xong'};
+    const t=phaseNames[next.phase]||next.phase||'Đã đổi trạng thái';
+    showToast('Trạng thái bàn', t, 'info');
+    if(next.phase==='dealer') showMajorBanner('Lượt của cái', 'Cái bắt đầu rút và điều khiển nhịp bàn.', 'info');
+    if(next.phase==='ready_settle') showMajorBanner('Chuẩn bị xét bài', 'Cái có thể xét từng nhà hoặc xét tất cả.', 'info');
+    if(['players','dealer','ready_settle'].includes(next.phase)) playSfx('turn');
+    if(next.phase==='settled') playSfx('reveal');
+  }
+  if(prev.currentTurn!==next.currentTurn && next.currentTurn){
+    const turnName=next.players?.[next.currentTurn]?.name||'Người chơi';
+    if(next.currentTurn===uid){ showToast('Tới lượt của bạn','Hãy rút hoặc dằn bài.','good'); showMajorBanner('Đến lượt bạn', 'Hãy quyết định rút hay dằn bài.', 'good'); pulseActionBar(); playSfx('turn'); }
+    else showToast('Đổi lượt',`Tới lượt ${turnName}.`,'info');
+  }
+  const prevPlayers=prev.players||{}, nextPlayers=next.players||{};
+  Object.keys(nextPlayers).forEach(pid=>{
+    const a=prevPlayers[pid]||{}, b=nextPlayers[pid]||{};
+    const prevCount=Number(a.handCount||0), nextCount=Number(b.handCount||0);
+    if(nextCount>prevCount){
+      playSfx(prev.phase==='lobby'?'deal':'draw');
+      spawnFlyingCard(pid===uid?'#mySeat':'.roundTable', nextCount-prevCount);
+      if(pid===uid){ animateMyHandTray(); showToast('Bạn nhận thêm bài','Đã có thêm 1 lá bài mới.','info'); }
+    }
+    if(a.status!==b.status){
+      if(pid===uid && b.status==='bust'){ showToast('Quắc rồi','Bạn đã vượt 21 điểm.','bad'); showMajorBanner('Bị quắc', 'Điểm của bạn vượt quá 21.', 'bad'); playSfx('lose'); }
+      if(pid===uid && b.status==='stand'){ showToast('Đã dằn','Bạn đã dằn bài.','info'); showMajorBanner('Bạn đã dằn', 'Chờ các nhà còn lại hoàn tất lượt.', 'info'); }
+    }
+  });
+  const prevResults=prev.results||{}, nextResults=next.results||{};
+  const prevKeys=Object.keys(prevResults), nextKeys=Object.keys(nextResults);
+  if(nextKeys.length>prevKeys.length){
+    playSfx('reveal');
+    const mine=nextResults[uid];
+    const prevMine=prevResults[uid];
+    if(mine && JSON.stringify(mine)!==JSON.stringify(prevMine)){
+      if((mine.goldChange||0)>0){ showToast('Bạn thắng', `${mine.text} • +${mine.goldChange} vàng`, 'good'); showMajorBanner('CHIẾN THẮNG', `${mine.text} • +${mine.goldChange} vàng`, 'good'); resultCinematic(mine.goldChange,mine.text); playSfx('win'); }
+      else if((mine.goldChange||0)<0){ showToast('Bạn thua', `${mine.text} • ${mine.goldChange} vàng`, 'bad'); showMajorBanner('THẤT BẠI', `${mine.text} • ${mine.goldChange} vàng`, 'bad'); resultCinematic(mine.goldChange,mine.text); playSfx('lose'); }
+      else { showToast('Kết quả', `${mine.text} • Hòa`, 'info'); showMajorBanner('HÒA VÁN', `${mine.text} • Hoàn cược`, 'info'); resultCinematic(0,mine.text); }
+    }
+  }
+}
+
+function playerInitials(name){return (name||"N").split(/\s+/).map(x=>x[0]||"").slice(0,2).join("").toUpperCase();}
+function seatStateClass(p,dealer=false){
+  const classes=[];
+  if(p.uid===uid) classes.push("selfSeat");
+  if(room.currentTurn===p.uid) classes.push("activeTurn");
+  if(room.dealerUid===p.uid||dealer) classes.push("dealerFocus");
+  if(room.revealedPlayers?.[p.uid]) classes.push("revealedSeat");
+  return classes.join(" ");
+}
+function statusBadgeHtml(s){
+  const map={waiting:"Đang chờ",playing:"Đang rút",stand:"Đã dằn",bust:"Quắc",dealer_wait:"Chờ cái",done:"Xong"};
+  return `<span class="statusBadge ${s||''}">${map[s]||s||"-"}</span>`;
+}
+function roleBadgeHtml(p,dealer=false){
+  if(dealer||p.uid===room.dealerUid) return '<span class="seatRole dealer">CÁI</span>';
+  return '<span class="seatRole player">CON</span>';
+}
+function specialBadgeHtml(hand, visible){
+  if(!visible||!hand||!hand.length) return '';
+  const txt=specialText(hand);
+  if(!txt) return '';
+  return `<span class="specialBadge">${escapeHtml(txt)}</span>`;
+}
+function renderPhaseBanner(){
+  const box=$("phaseBanner");
+  if(!box||!room) return;
+  const phaseMap={lobby:"Phòng chờ",players:"Lượt người chơi",dealer:"Lượt cái",ready_settle:"Chờ xét bài",settled:"Đã xét xong"};
+  let text = phaseMap[room.phase]||room.phase||"";
+  if(room.phase==="players" && room.currentTurn && room.players?.[room.currentTurn]) text = `Tới lượt ${room.players[room.currentTurn].name}`;
+  if(room.phase==="dealer" && room.players?.[room.dealerUid]) text = `Cái đang rút: ${room.players[room.dealerUid].name}`;
+  if(!text){ box.classList.add('hidden'); return; }
+  box.innerHTML = `<span class="phaseDot"></span>${escapeHtml(text)}`;
+  box.classList.remove('hidden');
+  if(text!==lastBannerText){
+    box.classList.remove('announce'); void box.offsetWidth; box.classList.add('announce');
+    lastBannerText=text;
+    if(musicOn){
+      const toneMap={lobby:540,players:700,dealer:860,ready_settle:620,settled:930};
+      tone(toneMap[room.phase]||700,.09,'triangle',.02);
+    }
+  }
+  lastPhase = room.phase||'';
+  lastTurn = room.currentTurn||'';
+}
+
+function renderTable(){
+  const dealer=room.players?.[room.dealerUid];
+  const me=room.players?.[uid];
+  $("dealerSeat").className=`seat dealer ${dealer?seatStateClass(dealer,true):''}`.trim();
+  $("dealerSeat").innerHTML=dealer?(dealer.uid===uid?dealerPovTopHtml(dealer):seatHtml(dealer,true)):"";
+  let arr=children().filter(p=>p.uid!==uid);
+  const seatClasses=["s1","s2","s3","s4","s5","s6"];
+  $("seats").innerHTML=arr.slice(0,6).map((p,i)=>`<div class="seat seatSlot ${seatClasses[i]||'s6'} ${seatStateClass(p,false)}">${seatHtml(p,false)}</div>`).join("");
+  $("mySeat").className=`myHandTray ${me&&room.currentTurn===uid?'activeTurn':''}`.trim();
+  $("mySeat").innerHTML=me?mySeatHtml(me):"";
+}
+function getVisibleHand(p){
+  // Quy tắc nhìn bài công bằng:
+  // - Dù là admin/host, bạn chỉ thấy bài của chính mình.
+  // - Bài nhà khác luôn úp cho tới khi nhà đó được xét hoặc lật toàn bàn.
+  if(p.uid===uid)return myHand;
+  if(room.revealed||room.revealedPlayers?.[p.uid])return p.publicHand||[];
+  return null;
+}
+function seatHtml(p,dealer){
+  const hand=getVisibleHand(p), visible=!!hand, score=visible?handValue(hand):"?";
+  const special=specialBadgeHtml(hand,visible);
+  return `<div class="seatProfile">
+    <div class="seatAvatar">${escapeHtml(playerInitials(p.name))}</div>
+    <div class="seatMeta">
+      <div class="seatTitleRow"><div class="seatName">${escapeHtml(p.name)}</div>${roleBadgeHtml(p,dealer)}</div>
+      <div class="seatSubRow">${statusBadgeHtml(p.status)}<span class="goldMini">${p.gold||0}v</span></div>
+    </div>
+  </div>
+  ${chatBubbleHtml(p.uid)}
+  <div class="seatInfoRow"><span class="pointBadge">Điểm ${score}</span>${special}</div>
+  <div class="cards ${(visible && (hand?.length||0)>=4)?'tightCards':''}">${(p.handCount||0)?(visible?hand.map(cardHtml).join(""):Array(p.handCount).fill(0).map(cardBack).join("")):"<span class='small'>Chưa có bài</span>"}</div>`;
+}
+function mySeatHtml(p){
+  const hand=getVisibleHand(p)||[], has=hand.length>0, score=has?handValue(hand):"?";
+  return `<div class="myHead">
+    <div class="myIdentity">
+      <div class="myAvatar">${escapeHtml(playerInitials(p.name))}</div>
+      <div><b class="myTitle">${escapeHtml(p.name)} • Bài của bạn</b><div class="small">${statusText(p.status)} • Bạn là người chơi hiện tại chỉ thấy bài của mình</div></div>
+    </div>
+    <div class="myStats"><span class="pointBadge big">Điểm ${score}</span><span class="goldMini big">${p.gold||0} vàng</span>${specialBadgeHtml(hand,has)}</div>
+  </div>
+  ${chatBubbleHtml(p.uid)}
+  <div class="cards myCards">${(p.handCount||0)?hand.map(cardHtml).join(""):"<span class='small'>Chưa có bài</span>"}</div>`;
+}
+function dealerPovTopHtml(p){
+  return `<div class="seatProfile">
+    <div class="seatAvatar dealerAvatar">${escapeHtml(playerInitials(p.name))}</div>
+    <div class="seatMeta">
+      <div class="seatTitleRow"><div class="seatName">${escapeHtml(p.name)} • Bạn</div>${roleBadgeHtml(p,true)}</div>
+      <div class="seatSubRow">${statusBadgeHtml(p.status)}<span class="goldMini">${p.gold||0}v</span></div>
+    </div>
+  </div>
+  <div class="seatInfoRow"><span class="pointBadge">Cái</span><span class="specialBadge muted">Bài của bạn hiển thị ở khay dưới</span></div>
+  <div class="cards"><span class='small'>Khay dưới là bài của bạn.</span></div>`;
+}
+function renderActions(){
+  const me=room.players?.[uid];
+  const wrap=(title,body)=>`<div class="actionHeader">${title}</div><div class="actionBody">${body}</div>`;
+  if(!me){$("actions").innerHTML=wrap('Chờ vào bàn',`<div class="note">Đang chờ host cho vào bàn...</div>`);return;}
+  if(room.phase==="lobby"){ $("actions").innerHTML=isDealer()?wrap('Sẵn sàng chia bài',`<button class="good" onclick="hostDeal()">Chia bài • Cược 10 vàng</button>`):wrap('Đang chờ cái',`<div class="note">Đợi cái chia bài.</div>`);return;}
+  if(room.phase==="players"){
+    if(room.currentTurn===uid&&me.status==="playing")$("actions").innerHTML=wrap('Tới lượt của bạn',`<button class="good" onclick="sendAction('hit')">Rút bài</button><button class="secondary" onclick="sendAction('stand')">Dằn bài</button>`);
+    else {$("actions").innerHTML=wrap('Đang chờ lượt',`<div class="note">Đang tới lượt: <b>${escapeHtml(room.players?.[room.currentTurn]?.name||"người chơi")}</b></div>`);}
+    return;
+  }
+  if(room.phase==="dealer"){
+    if(isDealer()){
+      const score=handValue(myHand), must=score<=15;
+      $("actions").innerHTML=wrap('Lượt cái',`<div class="note">Điểm hiện tại: <b>${score}</b>. ${must?"≤15 bắt buộc rút.":"Bạn có thể dằn."}</div><button class="good" onclick="sendAction('dealerHit')">Cái rút</button><button class="secondary" ${must?"disabled":""} onclick="sendAction('dealerStand')">Cái dằn</button>`);
+    }else $("actions").innerHTML=wrap('Đang chờ cái',`<div class="note">Đang chờ cái rút cuối.</div>`);
+    return;
+  }
+  if(room.phase==="ready_settle"){
+    if(isDealer()){
+      const pending=children().filter(p=>p.bet&&!(room.settledPlayers&&room.settledPlayers[p.uid]));
+      $("actions").innerHTML=wrap('Xét từng nhà',`<div class="note">Nhà nào xét mới lật bài nhà đó.</div>${pending.map(p=>`<button class="secondary" onclick="sendAction('settleOne','${p.uid}')">Xét ${escapeHtml(p.name)} ${(p.handCount||0)>=5?"• 5 lá":""}</button>`).join("")}<div><button class="good" onclick="sendAction('settleAll')">Xét tất cả</button></div>`);
+    }else $("actions").innerHTML=wrap('Chờ xét bài',`<div class="note">Chờ cái xét bài.</div>`);
+    return;
+  }
+  if(room.phase==="settled"){
+    const canTake=isXiDach(myHand)&&uid!==room.dealerUid;
+    $("actions").innerHTML=wrap('Kết thúc ván',`${isDealer()?`<button class="good" onclick="sendAction('newRound')">Ván mới</button>`:`<div class="note">Chờ cái mở ván mới.</div>`}${canTake?`<button class="secondary" onclick="sendAction('takeDealer')">Nhận cái vì Xì dách</button>`:""}`);
+  }
+}
+function renderResults(){
+  const box=$("results"), results=room.results||{};
+  if(!Object.keys(results).length){box.classList.add("hidden");box.innerHTML="";return;}
+  box.classList.remove("hidden");
+  box.innerHTML=`<h3>🏁 Kết quả ván</h3>`+Object.values(results).map(r=>{
+    const initials=(r.name||'N').split(/\s+/).map(x=>x[0]||'').slice(0,2).join('').toUpperCase();
+    return `<div class="result ${r.goldChange>0?'winResult':(r.goldChange<0?'loseResult':'drawResult')}">
+      <div class="resultAvatar">${escapeHtml(initials)}</div>
+      <div class="resultBody"><b>${escapeHtml(r.name)}</b><div class="small">${escapeHtml(r.text)}</div></div>
+      <span class="gold ${r.goldChange>0?'gain':(r.goldChange<0?'loss':'neutral')}">${r.goldChange>0?'+':''}${r.goldChange} vàng</span>
+    </div>`;
+  }).join("");
+}
+
+async function sendAction(type,target=null){await db.ref(`rooms/${roomCode}/actions/${uid}`).set({uid,type,target,time:Date.now(),nonce:Math.random().toString(36).slice(2)});}
+async function hostLoop(){
+  if(!room||!isHost())return;
+  await processJoinRequests();
+  await processActions();
+  await botAuto();
+}
+async function processJoinRequests(){
+  const snap=await db.ref(`rooms/${roomCode}/joinRequests`).once("value"), reqs=snap.val()||{};
+  for(const [rid,r] of Object.entries(reqs)){
+    if(room.players?.[rid]){await db.ref(`rooms/${roomCode}/joinRequests/${rid}`).remove();continue;}
+    const used=allPlayers().map(p=>p.seat||0), seat=nextSeat(used);
+    await db.ref(`rooms/${roomCode}/players/${rid}`).set({uid:rid,name:r.name,gold:200,status:"waiting",seat,handCount:0,joinedAt:Date.now()});
+    await db.ref(`roomPrivate/${roomCode}/hands/${rid}`).set([]);
+    await pushLog(r.name+" đã vào bàn.");
+    await db.ref(`rooms/${roomCode}/joinRequests/${rid}`).remove();
+  }
+}
+async function processActions(){
+  const snap=await db.ref(`rooms/${roomCode}/actions`).once("value"), acts=snap.val()||{};
+  for(const [aid,a] of Object.entries(acts)){
+    await handleAction(aid,a);
+    await db.ref(`rooms/${roomCode}/actions/${aid}`).remove();
+  }
+}
+async function handleAction(aid,a){
+  const fresh=(await db.ref(`rooms/${roomCode}`).once("value")).val(); room=fresh;
+  const privateFresh=(await db.ref(`roomPrivate/${roomCode}`).once("value")).val()||{}; privateRoom=privateFresh;
+  const p=room.players?.[aid]; if(!p)return;
+  if(a.type==="hit"&&room.phase==="players"&&room.currentTurn===aid&&p.status==="playing")return hostHit(aid);
+  if(a.type==="stand"&&room.phase==="players"&&room.currentTurn===aid&&p.status==="playing")return hostStand(aid);
+  if(a.type==="dealerHit"&&aid===room.dealerUid&&room.phase==="dealer")return hostDealerHit();
+  if(a.type==="dealerStand"&&aid===room.dealerUid&&room.phase==="dealer"&&handValue(privateRoom.hands?.[aid]||[])>15)return patchRoom({phase:"ready_settle"});
+  if(a.type==="settleOne"&&aid===room.dealerUid&&room.phase==="ready_settle")return settleOne(a.target);
+  if(a.type==="settleAll"&&aid===room.dealerUid&&room.phase==="ready_settle")return settleAll();
+  if(a.type==="newRound"&&aid===room.dealerUid&&room.phase==="settled")return patchRoom({phase:"lobby",revealed:false,revealedPlayers:null,settledPlayers:null,currentTurn:null,results:null});
+  if(a.type==="takeDealer"&&room.phase==="settled")return takeDealer(aid);
+}
+async function hostDeal(){
+  if(!isDealer())return;
+  await sendAction("hostDealLocal");
+  await dealCards();
+}
+async function dealCards(){
+  const active=allPlayers().filter(p=>(p.gold||0)>=10); if(active.length<2)return msg("Cần ít nhất 2 người đủ 10 vàng.","err");
+  const deck=shuffle(makeDeck()), updates={}, priv={deck,hands:{}};
+  active.forEach(p=>{const hand=[deck.pop(),deck.pop()];priv.hands[p.uid]=hand;updates[`players/${p.uid}/gold`]=(p.gold||0)-10;updates[`players/${p.uid}/bet`]=10;updates[`players/${p.uid}/handCount`]=2;updates[`players/${p.uid}/publicHand`]=null;updates[`players/${p.uid}/status`]=p.uid===room.dealerUid?"dealer_wait":(isAutoDone(hand)?"done":"playing");});
+  allPlayers().filter(p=>!active.some(x=>x.uid===p.uid)).forEach(p=>{updates[`players/${p.uid}/handCount`]=0;updates[`players/${p.uid}/status`]="waiting";updates[`players/${p.uid}/bet`]=0;updates[`players/${p.uid}/publicHand`]=null;priv.hands[p.uid]=[];});
+  const order=active.filter(p=>p.uid!==room.dealerUid).map(p=>p.uid), current=order.find(id=>updates[`players/${id}/status`]==="playing")||null;
+  Object.assign(updates,{phase:current?"players":"dealer",currentTurn:current,turnOrder:order,revealed:false,revealedPlayers:null,settledPlayers:null,results:null,round:(room.round||0)+1,log:[...(room.log||[]),"Cái đã chia bài. Mỗi người cược 10 vàng."].slice(-80)});
+  await db.ref(`roomPrivate/${roomCode}`).set(priv); await patchRoom(updates);
+}
+async function hostHit(id){
+  const deck=[...(privateRoom.deck||[])], hand=[...(privateRoom.hands?.[id]||[]),deck.pop()], status=handValue(hand)>21?"bust":"playing";
+  await db.ref(`roomPrivate/${roomCode}`).update({deck,[`hands/${id}`]:hand});
+  await patchRoom({[`players/${id}/handCount`]:hand.length,[`players/${id}/status`]:status});
+  if(status==="bust")await nextTurn();
+}
+async function hostStand(id){await patchRoom({[`players/${id}/status`]:"stand"});await nextTurn();}
+async function nextTurn(){
+  const fresh=(await db.ref(`rooms/${roomCode}`).once("value")).val(), order=fresh.turnOrder||[], players=fresh.players||{};
+  const next=order.find(id=>players[id]?.status==="playing");
+  await patchRoom(next?{currentTurn:next}:{currentTurn:null,phase:"dealer"});
+}
+async function hostDealerHit(){
+  const id=room.dealerUid, deck=[...(privateRoom.deck||[])], hand=[...(privateRoom.hands?.[id]||[]),deck.pop()], status=handValue(hand)>21?"bust":"dealer_wait";
+  await db.ref(`roomPrivate/${roomCode}`).update({deck,[`hands/${id}`]:hand});
+  await patchRoom({[`players/${id}/handCount`]:hand.length,[`players/${id}/status`]:status});
+  if(status==="bust")await patchRoom({phase:"ready_settle"});
+}
+function compareOne(room,priv,p,dealer){
+  const hand=priv.hands?.[p.uid]||[], dealerHand=priv.hands?.[dealer.uid]||[], pScore=handValue(hand), dealerScore=handValue(dealerHand), dealerBust=dealerScore>21;
+  let payout=0,text="";
+  if(isXiBang(hand)){payout=30;text="Xì bàng thắng x2";}
+  else if(pScore>21){payout=0;text="Quắc, thua";}
+  else if(dealerBust){payout=20;text="Cái quắc, bạn thắng";}
+  else if(isXiBang(dealerHand)){payout=0;text="Cái xì bàng, bạn thua";}
+  else if(isXiDach(hand)&&!isXiDach(dealerHand)){payout=20;text="Xì dách thắng, có thể nhận cái";}
+  else if(pScore>dealerScore){payout=20;text=`${pScore} điểm thắng cái ${dealerScore} điểm`;}
+  else if(pScore===dealerScore){payout=10;text=`Hòa ${pScore} điểm, hoàn cược`;}
+  else{payout=0;text=`${pScore} điểm thua cái ${dealerScore} điểm`;}
+  return {payout,text,goldChange:payout-10,hand};
+}
+async function settleOne(pid){
+  if(room.settledPlayers?.[pid])return;
+  const p=room.players?.[pid], dealer=room.players?.[room.dealerUid]; if(!p||!p.bet)return;
+  const r=compareOne(room,privateRoom,p,dealer), updates={};
+  updates[`players/${pid}/gold`]=(p.gold||0)+r.payout;updates[`players/${pid}/status`]="done";updates[`players/${pid}/publicHand`]=r.hand;updates[`settledPlayers/${pid}`]=true;updates[`revealedPlayers/${pid}`]=true;updates[`results/${pid}`]={name:p.name,text:r.text,goldChange:r.goldChange};
+  updates[`players/${room.dealerUid}/gold`]=(dealer.gold||0)-r.goldChange;
+  const ids=children().filter(x=>x.bet).map(x=>x.uid), allDone=ids.every(id=>id===pid||room.settledPlayers?.[id]);
+  if(allDone){updates.phase="settled";updates.revealed=true;updates[`players/${room.dealerUid}/publicHand`]=privateRoom.hands?.[room.dealerUid]||[];}
+  await patchRoom(updates);
+}
+async function settleAll(){
+  const dealer=room.players?.[room.dealerUid], updates={}, results={...(room.results||{})}; let dealerDelta=0;
+  children().forEach(p=>{if(!p.bet||room.settledPlayers?.[p.uid])return;const r=compareOne(room,privateRoom,p,dealer);dealerDelta+=-r.goldChange;updates[`players/${p.uid}/gold`]=(p.gold||0)+r.payout;updates[`players/${p.uid}/status`]="done";updates[`players/${p.uid}/publicHand`]=r.hand;updates[`settledPlayers/${p.uid}`]=true;updates[`revealedPlayers/${p.uid}`]=true;results[p.uid]={name:p.name,text:r.text,goldChange:r.goldChange};});
+  updates[`players/${room.dealerUid}/gold`]=(dealer.gold||0)+dealerDelta;updates[`players/${room.dealerUid}/status`]="done";updates[`players/${room.dealerUid}/publicHand`]=privateRoom.hands?.[room.dealerUid]||[];updates.phase="settled";updates.revealed=true;updates.currentTurn=null;updates.results=results;
+  await patchRoom(updates);
+}
+async function takeDealer(id){const hand=privateRoom.hands?.[id]||[];if(!isXiDach(hand))return;await patchRoom({dealerUid:id});await pushLog((room.players?.[id]?.name||"Người chơi")+" nhận cái nhờ Xì dách.");}
+async function botAuto(){
+  if(room.phase!=="players")return;
+  const p=room.players?.[room.currentTurn]; if(!p?.isBot||p.status!=="playing")return;
+  const hand=privateRoom?.hands?.[p.uid]||[], score=handValue(hand);
+  if(score<16)await hostHit(p.uid); else await hostStand(p.uid);
+}
+async function grantGold(id){if(!isHost())return;const amount=Math.max(1,Math.min(999,Number($("grantInput").value||0))),p=room.players[id];await patchRoom({[`players/${id}/gold`]:(p.gold||0)+amount});}
+async function addBot(){if(!isHost())return;const used=allPlayers().map(p=>p.seat||0),seat=nextSeat(used),id="bot_"+Math.random().toString(36).slice(2,8),count=allPlayers().filter(p=>p.isBot).length,name=["Máy Test A","Máy Test B","Máy Test C","Máy Test D"][count%4];await patchRoom({[`players/${id}`]:{uid:id,name,gold:200,status:"waiting",seat,handCount:0,joinedAt:Date.now(),isBot:true}});await db.ref(`roomPrivate/${roomCode}/hands/${id}`).set([]);}
+async function deleteRoom(){if(!isHost())return;if(confirm("Xóa phòng này?")){await db.ref("rooms/"+roomCode).remove();await db.ref("roomPrivate/"+roomCode).remove();}}
+async function patchRoom(data){await db.ref("rooms/"+roomCode).update(data);}
+async function pushLog(text){await db.ref(`rooms/${roomCode}/log`).transaction(logs=>{logs=logs||[];logs.push(text);return logs.slice(-80);});}
+function nextSeat(used){for(let i=0;i<5;i++)if(!used.includes(i))return i;return used.length;}
+
+function makeDeck(){const suits=["♠","♥","♦","♣"],ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],deck=[];suits.forEach(s=>ranks.forEach(r=>deck.push({rank:r,suit:s})));return deck;}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function cardValue(c){if(!c)return 0;if(c.rank==="A")return 11;if(["J","Q","K"].includes(c.rank))return 10;return Number(c.rank);}
+function handValue(hand){let total=0,aces=0;(hand||[]).forEach(c=>{total+=cardValue(c);if(c.rank==="A")aces++;});while(total>21&&aces>0){total-=10;aces--;}return total;}
+function isXiBang(hand){return hand&&hand.length===2&&hand[0].rank==="A"&&hand[1].rank==="A";}
+function isXiDach(hand){return hand&&hand.length===2&&!isXiBang(hand)&&handValue(hand)===21;}
+function isAutoDone(hand){return isXiBang(hand)||isXiDach(hand);}
+function specialText(hand){if(isXiBang(hand))return"Xì bàng x2";if(isXiDach(hand))return"Xì dách";if(handValue(hand)>21)return"Quắc";return"";}
+function cardHtml(c){const red=c.suit==="♥"||c.suit==="♦";return`<div class="card ${red?"red":""}"><div class="rank">${c.rank}</div><div class="suit">${c.suit}</div><div class="rank" style="transform:rotate(180deg)">${c.rank}</div></div>`;}
+function cardBack(){return`<div class="card back"></div>`;}
+function statusText(s){return{waiting:"Đang chờ",playing:"Đang rút",stand:"Đã dằn",bust:"Quắc",dealer_wait:"Chờ cái",done:"Xong"}[s]||s||"";}
+function escapeHtml(s){return String(s==null?"":s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[m]));}
+
+
+document.addEventListener('click',function(e){
+  const btn=e.target.closest('button');
+  if(btn) playSfx('click');
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key!=="Enter") return;
+
+  const active=document.activeElement;
+  const isChatInput=active&&active.id==="tableChatInput";
+  const isOtherTyping=active&&(active.tagName==="INPUT"||active.tagName==="TEXTAREA")&&!isChatInput;
+
+  if(isChatInput){
+    e.preventDefault();
+    sendTableChat();
+    return;
+  }
+
+  if(!isOtherTyping && roomCode){
+    e.preventDefault();
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.remove("hidden");
+    setTimeout(()=>{$("tableChatInput")&&$("tableChatInput").focus();},40);
+  }
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){
+    const panel=$("tableChatPanel");
+    if(panel) panel.classList.add("hidden");
+  }
+});
+
+function getAudio(){if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();return audioCtx;}
+function tone(freq,duration=.12,type="sine",volume=.03){if(!musicOn)return;const ac=getAudio(),osc=ac.createOscillator(),gain=ac.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.value=volume*masterVolume;osc.connect(gain);gain.connect(ac.destination);osc.start();gain.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+duration);osc.stop(ac.currentTime+duration);}
+function startCodeChill(){if(chillTimer)clearInterval(chillTimer);const notes=[196,246.94,293.66,329.63,392,329.63,293.66,246.94];let i=0;chillTimer=setInterval(()=>{if(!musicOn)return;tone(notes[i%notes.length],.22,"sine",.012);if(i%2===0)tone(notes[(i+3)%notes.length]/2,.28,"sine",.008);i++;},520);}
+function setVolume(v){masterVolume=Number(v)/100;localStorage.setItem("xd_music_volume",String(v));$("volumeText").textContent=v+"%";$("bgMusic").volume=masterVolume;}
+
+function loadTrack(index){
+  const audio=$("bgMusic");
+  if(!audio)return;
+  currentTrackIndex=((index%musicTracks.length)+musicTracks.length)%musicTracks.length;
+  localStorage.setItem("xd_music_track",String(currentTrackIndex));
+  audio.src=musicTracks[currentTrackIndex];
+  audio.volume=masterVolume;
+}
+
+function nextTrack(){
+  loadTrack(currentTrackIndex+1);
+  if(musicOn){
+    $("bgMusic").play().catch(()=>startCodeChill());
+  }
+}
+
+async function toggleMusic(){
+  musicOn=!musicOn;
+  $("musicBtn").textContent=musicOn?"🔇 Tắt nhạc":"🔊 Bật nhạc";
+  const audio=$("bgMusic");
+
+  if(musicOn){
+    try{
+      getAudio();
+      if(audioCtx.state==="suspended")await audioCtx.resume();
+    }catch(e){}
+    if(!audio.src) loadTrack(currentTrackIndex);
+    audio.volume=masterVolume;
+    audio.onended=nextTrack;
+    audio.play().catch(()=>startCodeChill());
+    tone(900,.08,"triangle",.03);
+  }else{
+    audio.pause();
+    if(chillTimer)clearInterval(chillTimer);
+    chillTimer=null;
+  }
+}
+(function init(){const v=Math.round(masterVolume*100);$("volumeSlider").value=v;$("volumeText").textContent=v+"%";loadTrack(currentTrackIndex);$("bgMusic").volume=masterVolume;if($("sfxToggle"))$("sfxToggle").checked=sfxOn;if($("fxToggle"))$("fxToggle").checked=fxOn;document.body.classList.toggle("lowFx",!fxOn);})();
+</script>
+</body>
+</html>
